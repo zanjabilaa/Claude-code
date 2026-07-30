@@ -1,17 +1,28 @@
-import { neon } from "@neondatabase/serverless";
+import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
 
-const connectionString =
-  process.env.DATABASE_URL ||
-  process.env.POSTGRES_URL ||
-  process.env.DATABASE_URL_UNPOOLED;
+let client: NeonQueryFunction<false, false> | null = null;
 
-if (!connectionString) {
-  throw new Error(
-    "Database belum di-setup. Tambahkan environment variable DATABASE_URL (lihat README.md)."
-  );
+function getClient(): NeonQueryFunction<false, false> {
+  if (!client) {
+    const connectionString =
+      process.env.DATABASE_URL ||
+      process.env.POSTGRES_URL ||
+      process.env.DATABASE_URL_UNPOOLED;
+
+    if (!connectionString) {
+      throw new Error(
+        "Database belum di-setup. Tambahkan environment variable DATABASE_URL (lihat README.md)."
+      );
+    }
+
+    client = neon(connectionString);
+  }
+  return client;
 }
 
-export const sql = neon(connectionString);
+export function sql(strings: TemplateStringsArray, ...values: unknown[]) {
+  return getClient()(strings, ...values);
+}
 
 let schemaReady: Promise<unknown> | null = null;
 
