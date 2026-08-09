@@ -164,3 +164,49 @@ export async function upsertInitiative(
   `) as Initiative[];
   return initiative;
 }
+
+// Matches by name within a stream regardless of which application it's
+// filed under, so imports from a source that names the application
+// differently (e.g. a deck vs. the Excel tracker) still land on the same
+// initiative instead of creating a duplicate.
+export async function findInitiativeIdByNameInStream(
+  streamName: string,
+  initiativeName: string
+): Promise<number | null> {
+  const [row] = (await sql`
+    SELECT initiatives.id FROM initiatives
+    JOIN applications ON applications.id = initiatives.application_id
+    JOIN streams ON streams.id = applications.stream_id
+    WHERE streams.name = ${streamName}
+      AND lower(trim(initiatives.name)) = lower(trim(${initiativeName}))
+    LIMIT 1
+  `) as { id: number }[];
+  return row?.id ?? null;
+}
+
+export async function insertUpdate(
+  initiativeId: number,
+  data: {
+    periodLabel: string;
+    rag: Rag;
+    keyHighlight: string;
+    progressLast2wk: string;
+    planNext2wk: string;
+    riskIssue: string;
+    unlockingNeeded: string;
+  }
+): Promise<Update> {
+  const [update] = (await sql`
+    INSERT INTO updates (
+      initiative_id, period_label, rag, key_highlight,
+      progress_last_2wk, plan_next_2wk, risk_issue, unlocking_needed
+    )
+    VALUES (
+      ${initiativeId}, ${data.periodLabel}, ${data.rag}, ${data.keyHighlight},
+      ${data.progressLast2wk}, ${data.planNext2wk}, ${data.riskIssue}, ${data.unlockingNeeded}
+    )
+    RETURNING id, initiative_id, period_label, rag, key_highlight, progress_last_2wk,
+              plan_next_2wk, risk_issue, unlocking_needed, created_at
+  `) as Update[];
+  return update;
+}

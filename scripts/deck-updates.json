@@ -1,0 +1,228 @@
+[
+  {
+    "stream": "Consumer",
+    "periodLabel": "27 Jul – 7 Aug 2026 (W31-W32)",
+    "entries": [
+      {
+        "application": "Wardah Brandcommerce Website",
+        "initiative": "Global Website Wardah",
+        "pic": "Gia",
+        "rag": "green",
+        "keyHighlight": "On Going: Conducting Workshop Design (Target: TBC). Finalizing FE Development Planning for Revamped & Existing Websites (Target: 14/08). Next action: Realign project timeline with RGB team (Target: 14/08).",
+        "progressLast2wk": "",
+        "planNext2wk": "",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      },
+      {
+        "application": "Labore Brandcommerce Website",
+        "initiative": "Global Website Labore",
+        "pic": "Dennis",
+        "rag": "green",
+        "keyHighlight": "Next Action: Follow up Quotation Sign-Off from DT/Brand (Target: 14/08). Schedule Project Kick-Off for Next Week (Target: 14/08).",
+        "progressLast2wk": "",
+        "planNext2wk": "",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      },
+      {
+        "application": "Kahf Brand Website",
+        "initiative": "Global Website Kahf",
+        "pic": "Dennis",
+        "rag": "green",
+        "keyHighlight": "Completed: Clarified Scope with Antikode — previous project progress was limited to UI/UX Design and has not reached Development stage (27/07). Next Action: Request Additional Commerce Feature Quotation from Antikode (Target: 14/08); Assign Kahf PIC to Handle Project Execution (Target: 14/08).",
+        "progressLast2wk": "",
+        "planNext2wk": "",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      },
+      {
+        "application": "Brand Website",
+        "initiative": "SEO/GEO",
+        "pic": "Regine",
+        "rag": "green",
+        "keyHighlight": "On Going: Exploring Team Resourcing Options for Monitoring & Optimization (External Vendor vs. Internal Hire) (Target: TBC).",
+        "progressLast2wk": "",
+        "planNext2wk": "",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      },
+      {
+        "application": "Brand Commerce Website",
+        "initiative": "Core Commerce Platform Global",
+        "pic": "Regine",
+        "rag": "green",
+        "keyHighlight": "On Going: Developing Commerce Roadmap for SE Team Resource Estimation (Target: TBC). Next Action: Discuss Backlog Ownership with EDS Team (Target: 14/08).",
+        "progressLast2wk": "",
+        "planNext2wk": "",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      },
+      {
+        "application": "Wardah Skin ID Blueprint",
+        "initiative": "Wardah Skin ID Blueprint Phase 5",
+        "pic": "Gia",
+        "rag": "green",
+        "keyHighlight": "Completed: Prototype Development Completed by Pixie (07/08). On Going: Awaiting R&D Feedback on Prototype (Target: 14/08). Next Action: Meeting with Dr. Yusri (Target: 10/08).",
+        "progressLast2wk": "",
+        "planNext2wk": "",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      },
+      {
+        "application": "Wardah Skin Analyzer Whatsapp",
+        "initiative": "Skin Analyzer on WhatsApp",
+        "pic": "Gia",
+        "rag": "green",
+        "keyHighlight": "Completed: Discussion with Qiscus (08/08). On Going: Awaiting Pricing Schema from Qiscus (Target: 14/08).",
+        "progressLast2wk": "",
+        "planNext2wk": "",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      },
+      {
+        "application": "Brand Website",
+        "initiative": "Wardah SkinGPT",
+        "pic": "Gia",
+        "rag": "green",
+        "keyHighlight": "Next Action: Follow up R&D Team for Materials (Target: 14/08); Request Development Quotation from Pixie (Target: 14/08).",
+        "progressLast2wk": "",
+        "planNext2wk": "",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      },
+      {
+        "application": "Emina Beauty AI",
+        "initiative": "UU PDP Pilot: Emina Beauty AI",
+        "pic": "Gia",
+        "rag": "green",
+        "keyHighlight": "On Going: Assess and design UI/UX development by MBH team (Target: 14/08).",
+        "progressLast2wk": "",
+        "planNext2wk": "",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      },
+      {
+        "application": "Emina Beauty AI",
+        "initiative": "Emina Beauty AI - Phase 3",
+        "pic": "Gia",
+        "rag": "green",
+        "keyHighlight": "On Going: Assessing Quotation with Procurement Team (Target: 14/08).",
+        "progressLast2wk": "",
+        "planNext2wk": "",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      },
+      {
+        "application": "Centralized Core Website Platform",
+        "initiative": "Centralized Core Website Platform",
+        "pic": "Regine",
+        "rag": "green",
+        "keyHighlight": "",
+        "progressLast2wk": "Finalized discussion for CI/CD and infrastructure (22/07). Finalized product mapping data type (03/08). Review BRD & FSD for Base Landing Page (27/07).",
+        "planNext2wk": "Review BRD & FSD for CMS Main Page & Brand Site (Target: 14/08). Set up CI/CD and infrastructure (Target: 14/08).",
+        "riskIssue": "-",
+        "unlockingNeeded": "-"
+      },
+      {
+        "application": "Wardah AM Club",
+        "initiative": "Wardah AI Sunscreen Profile Finder",
+        "pic": "Gia",
+        "rag": "green",
+        "keyHighlight": "",
+        "progressLast2wk": "Project Kick-Off Conducted (31/07). Finalized UI/UX Design from Brand Team (04/08).",
+        "planNext2wk": "Go Live preparation (Target: 11/08). VAPT by IT security team (Target: 14/08). Process AI subscription (Target: 11/08).",
+        "riskIssue": "Risk: Tight Launch (12 Aug) — direct prod deployment without prior UAT & Pentest risks live bugs and security vulnerabilities. Mitigation: Parallel UAT (staging) and concurrent Pentest/hotfixing during event.",
+        "unlockingNeeded": "-"
+      },
+      {
+        "application": "Wardah AM Club",
+        "initiative": "Wardah UV Protection Diagnosis",
+        "pic": "Gia",
+        "rag": "green",
+        "keyHighlight": "",
+        "progressLast2wk": "Finalized UI/UX Design from Brand Team (04/08). Go live completed (07/08).",
+        "planNext2wk": "Integration end-to-end with Wardah AM Club app (Target: 11/08).",
+        "riskIssue": "-",
+        "unlockingNeeded": "-"
+      },
+      {
+        "application": "Emina Collab & OMG Beauty AI Advisor",
+        "initiative": "UU PDP Pilot: Emina Collab & OMG Beauty AI Advisor",
+        "pic": "Gia",
+        "rag": "amber",
+        "keyHighlight": "",
+        "progressLast2wk": "VAPT by IT security team (03/08). Assess security findings by RGB team (06/08).",
+        "planNext2wk": "Discuss additional cost for fixing security finding (Target: 10/08).",
+        "riskIssue": "Issue: VAPT Fix Scope Creep — security findings require extra RGB mandays beyond standard hypercare. Next Action: Prioritize critical findings and align with management on additional mandays/scope.",
+        "unlockingNeeded": "-"
+      },
+      {
+        "application": "DSE Brand Website",
+        "initiative": "DSE Brand Website Phase 3",
+        "pic": "Dennis",
+        "rag": "green",
+        "keyHighlight": "",
+        "progressLast2wk": "Development for 3D Product Homepage and CMS.",
+        "planNext2wk": "UAT (Target: 21/08). Go Live preparation (Target: 28/08).",
+        "riskIssue": "-",
+        "unlockingNeeded": "-"
+      },
+      {
+        "application": "DSE Quiz & Hair Report",
+        "initiative": "DSE Quiz & Hair Report",
+        "pic": "Dennis",
+        "rag": "green",
+        "keyHighlight": "",
+        "progressLast2wk": "Research integration with hair check device by Antigravity team (29/07). Revised UI/UX design from latest feedback (05/08).",
+        "planNext2wk": "Finalize hair quiz logic by R&D and DT team (Target: 12/08). Follow up license hair check tools license by Brand Team (Target: 12/08). Assess integration with hair check device (Target: 19/08).",
+        "riskIssue": "Risk: Blocked Device Integration (2 weeks to launch) — research paused due to expired license, risking deadline delay. Mitigation: Fast-track license renewal and prepare a fallback plan for the event.",
+        "unlockingNeeded": "-"
+      },
+      {
+        "application": "Insider",
+        "initiative": "Consumer 360 Scale Up",
+        "pic": "Dennis",
+        "rag": "green",
+        "keyHighlight": "",
+        "progressLast2wk": "Completed data ingestion for PForm and Bright Now (05/08).",
+        "planNext2wk": "Data ingestion for Qiscus and Vending Machine OMG.",
+        "riskIssue": "-",
+        "unlockingNeeded": "-"
+      },
+      {
+        "application": "Insider",
+        "initiative": "Consumer360 Snowflake Integration to Insider",
+        "pic": "Dennis",
+        "rag": "green",
+        "keyHighlight": "",
+        "progressLast2wk": "Complete IRM change from useinsider. 450K Kahf Consumer Data has been ingested to Insider.",
+        "planNext2wk": "Integrate Emina, Make Over and Wardah.",
+        "riskIssue": "-",
+        "unlockingNeeded": "-"
+      },
+      {
+        "application": "Qiscus",
+        "initiative": "Consumer Care: Qiscus Pilot (AI LLM based Agent)",
+        "pic": "Dennis",
+        "rag": "green",
+        "keyHighlight": "",
+        "progressLast2wk": "Discuss quotation with Customer Care team.",
+        "planNext2wk": "Development for AI agent. Scope and timeline alignment. Administration and legal by Customer Care team.",
+        "riskIssue": "-",
+        "unlockingNeeded": "-"
+      },
+      {
+        "application": "Trend Signal Wagge",
+        "initiative": "Keyword Radar and Video Analysis",
+        "pic": "Rafi",
+        "rag": "amber",
+        "keyHighlight": "",
+        "progressLast2wk": "Gather feedback from user (29/07). Discuss Trend scoring (07/08).",
+        "planNext2wk": "Video and creator scraping by Data team. Video analyzer – BMS extraction enhancement by Data team.",
+        "riskIssue": "Issue: 2-Week Schedule Delay — requirement changes require data logic redesign. Mitigation: Prioritize data logic development and adjust testing timeline.",
+        "unlockingNeeded": "-"
+      }
+    ]
+  }
+]

@@ -301,6 +301,46 @@ function SeedButton({ onDone }: { onDone: () => void }) {
   );
 }
 
+function ImportDeckButton({ onDone }: { onDone: () => void }) {
+  const [running, setRunning] = useState(false);
+  const [result, setResult] = useState("");
+  const [error, setError] = useState("");
+
+  async function run() {
+    setRunning(true);
+    setError("");
+    setResult("");
+    try {
+      const res = await fetch("/api/import-deck", { method: "POST" });
+      if (!res.ok) throw new Error("Gagal mengisi update dari deck.");
+      const data = await res.json();
+      setResult(
+        `${data.updateCount} update diisi (${data.matched} cocok dengan initiative yang sudah ada, ${data.created} initiative baru dibuat).`
+      );
+      onDone();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Gagal mengisi update dari deck.");
+    } finally {
+      setRunning(false);
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-2">
+      <button
+        type="button"
+        onClick={run}
+        disabled={running}
+        className="self-start rounded-lg bg-slate-900 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50 dark:bg-slate-100 dark:text-slate-900"
+      >
+        {running ? "Mengisi update…" : "Isi update dari deck PMO Biweekly (Consumer)"}
+      </button>
+      {result && <p className="text-sm text-green-700 dark:text-green-400">{result}</p>}
+      {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+    </div>
+  );
+}
+
 function StreamManager({
   streams,
   onChanged,
@@ -456,6 +496,14 @@ function StreamManager({
           tidak akan bikin duplikat — PIC yang sudah diisi manual tetap dipertahankan).
         </p>
         <SeedButton onDone={onChanged} />
+      </div>
+      <div className="border-t border-slate-200 pt-3 dark:border-slate-700">
+        <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">
+          Isi Key Highlight/Progress/Plan/Risk/Unlocking dari data yang sudah ditulis di
+          deck PMO Biweekly (saat ini baru stream Consumer yang terisi di deck — aman
+          diklik berkali-kali, tiap klik menambah entri update baru).
+        </p>
+        <ImportDeckButton onDone={onChanged} />
       </div>
     </div>
   );

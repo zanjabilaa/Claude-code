@@ -1,4 +1,4 @@
-import { ensureSchema, sql, type Rag, type Update } from "@/lib/db";
+import { ensureSchema, insertUpdate, sql, type Rag, type Update } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
@@ -46,18 +46,15 @@ export async function POST(request: Request) {
     );
   }
 
-  const [update] = (await sql`
-    INSERT INTO updates (
-      initiative_id, period_label, rag, key_highlight,
-      progress_last_2wk, plan_next_2wk, risk_issue, unlocking_needed
-    )
-    VALUES (
-      ${initiativeId}, ${periodLabel}, ${rag}, ${keyHighlight},
-      ${progressLast2wk}, ${planNext2wk}, ${riskIssue}, ${unlockingNeeded}
-    )
-    RETURNING id, initiative_id, period_label, rag, key_highlight, progress_last_2wk,
-              plan_next_2wk, risk_issue, unlocking_needed, created_at
-  `) as Update[];
+  const update = await insertUpdate(initiativeId, {
+    periodLabel,
+    rag,
+    keyHighlight,
+    progressLast2wk,
+    planNext2wk,
+    riskIssue,
+    unlockingNeeded,
+  });
 
   return Response.json({ update }, { status: 201 });
 }
