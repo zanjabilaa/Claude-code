@@ -47,7 +47,18 @@ manual dengan cara lihat dashboard lalu copy kontennya.
    cp .env.local.example .env.local
    ```
 
-4. Jalankan aplikasi:
+4. (Opsional, sekali saja) Isi Stream/Application/Initiative awal dari data tracker
+   Excel, supaya form input dan dashboard tidak kosong:
+
+   ```bash
+   npm run seed
+   ```
+
+   Sumbernya ada di `scripts/seed-data.json` (hasil ekstrak dari sheet "2. All Project
+   2026"). Aman dijalankan berkali-kali — data yang sudah ada tidak akan terduplikasi,
+   hanya di-refresh.
+
+5. Jalankan aplikasi:
 
    ```bash
    npm run dev
@@ -69,7 +80,11 @@ manual dengan cara lihat dashboard lalu copy kontennya.
    - Vercel otomatis menambahkan environment variable koneksi database (mis.
      `DATABASE_URL`) ke project.
 4. Klik **Deploy**.
-5. Setelah selesai, bagikan URL yang diberikan Vercel (misalnya
+5. (Opsional, sekali saja) Isi data awal Stream/Application/Initiative ke database
+   production: salin `DATABASE_URL` dari **Settings → Environment Variables** di Vercel
+   ke `.env.local` lokal, lalu jalankan `npm run seed` dari komputermu. Atau lewati kalau
+   mau mulai kosong dan diisi manual lewat form.
+6. Setelah selesai, bagikan URL yang diberikan Vercel (misalnya
    `https://nama-project.vercel.app`) ke tim PMO. Semua orang bisa langsung buka dan
    pakai — tidak perlu install atau login apa pun.
 
