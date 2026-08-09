@@ -26,29 +26,98 @@ export function sql(strings: TemplateStringsArray, ...values: unknown[]) {
 
 let schemaReady: Promise<unknown> | null = null;
 
+async function createSchema() {
+  await sql`
+    CREATE TABLE IF NOT EXISTS streams (
+      id SERIAL PRIMARY KEY,
+      name TEXT NOT NULL UNIQUE,
+      sort_order INT NOT NULL DEFAULT 0,
+      archived BOOLEAN NOT NULL DEFAULT false,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    )
+  `;
+  await sql`
+    CREATE TABLE IF NOT EXISTS applications (
+      id SERIAL PRIMARY KEY,
+      stream_id INT NOT NULL REFERENCES streams(id) ON DELETE CASCADE,
+      name TEXT NOT NULL,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+      UNIQUE(stream_id, name)
+    )
+  `;
+  await sql`
+    CREATE TABLE IF NOT EXISTS initiatives (
+      id SERIAL PRIMARY KEY,
+      application_id INT NOT NULL REFERENCES applications(id) ON DELETE CASCADE,
+      name TEXT NOT NULL,
+      pic TEXT NOT NULL DEFAULT '',
+      archived BOOLEAN NOT NULL DEFAULT false,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+      UNIQUE(application_id, name)
+    )
+  `;
+  await sql`
+    CREATE TABLE IF NOT EXISTS updates (
+      id SERIAL PRIMARY KEY,
+      initiative_id INT NOT NULL REFERENCES initiatives(id) ON DELETE CASCADE,
+      period_label TEXT NOT NULL,
+      rag TEXT NOT NULL DEFAULT 'green' CHECK (rag IN ('green', 'amber', 'red')),
+      key_highlight TEXT NOT NULL DEFAULT '',
+      progress_last_2wk TEXT NOT NULL DEFAULT '',
+      plan_next_2wk TEXT NOT NULL DEFAULT '',
+      risk_issue TEXT NOT NULL DEFAULT '',
+      unlocking_needed TEXT NOT NULL DEFAULT '',
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    )
+  `;
+  await sql`CREATE INDEX IF NOT EXISTS applications_stream_id_idx ON applications(stream_id)`;
+  await sql`CREATE INDEX IF NOT EXISTS initiatives_application_id_idx ON initiatives(application_id)`;
+  await sql`CREATE INDEX IF NOT EXISTS updates_initiative_id_idx ON updates(initiative_id)`;
+  await sql`CREATE INDEX IF NOT EXISTS updates_created_at_idx ON updates(created_at)`;
+}
+
 export function ensureSchema() {
   if (!schemaReady) {
-    schemaReady = sql`
-      CREATE TABLE IF NOT EXISTS tasks (
-        id SERIAL PRIMARY KEY,
-        title TEXT NOT NULL,
-        assignee TEXT NOT NULL,
-        status TEXT NOT NULL DEFAULT 'todo',
-        created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-        updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
-      )
-    `;
+    schemaReady = createSchema();
   }
   return schemaReady;
 }
 
-export type TaskStatus = "todo" | "doing" | "done";
+export type Rag = "green" | "amber" | "red";
 
-export type Task = {
+export type Stream = {
   id: number;
-  title: string;
-  assignee: string;
-  status: TaskStatus;
+  name: string;
+  sort_order: number;
+  archived: boolean;
   created_at: string;
-  updated_at: string;
+};
+
+export type Application = {
+  id: number;
+  stream_id: number;
+  name: string;
+  created_at: string;
+};
+
+export type Initiative = {
+  id: number;
+  application_id: number;
+  name: string;
+  pic: string;
+  archived: boolean;
+  created_at: string;
+};
+
+export type Update = {
+  id: number;
+  initiative_id: number;
+  period_label: string;
+  rag: Rag;
+  key_highlight: string;
+  progress_last_2wk: string;
+  plan_next_2wk: string;
+  risk_issue: string;
+  unlocking_needed: string;
+  created_at: string;
 };

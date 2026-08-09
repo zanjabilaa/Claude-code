@@ -1,221 +1,412 @@
 "use client";
 
-import { useEffect, useState, useCallback, FormEvent } from "react";
+import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import type { Rag } from "@/lib/db";
 
-type TaskStatus = "todo" | "doing" | "done";
-
-type Task = {
+type Update = {
   id: number;
-  title: string;
-  assignee: string;
-  status: TaskStatus;
+  period_label: string;
+  rag: Rag;
+  key_highlight: string;
+  progress_last_2wk: string;
+  plan_next_2wk: string;
+  risk_issue: string;
+  unlocking_needed: string;
   created_at: string;
-  updated_at: string;
 };
 
-const STATUS_ORDER: TaskStatus[] = ["todo", "doing", "done"];
-
-const STATUS_LABEL: Record<TaskStatus, string> = {
-  todo: "Belum Mulai",
-  doing: "Dikerjakan",
-  done: "Selesai",
+type DashInitiative = {
+  id: number;
+  name: string;
+  pic: string;
+  latestUpdate: Update | null;
 };
 
-const STATUS_STYLE: Record<TaskStatus, string> = {
-  todo: "bg-slate-200 text-slate-800 dark:bg-slate-700 dark:text-slate-100",
-  doing: "bg-amber-200 text-amber-900 dark:bg-amber-500/30 dark:text-amber-200",
-  done: "bg-green-200 text-green-900 dark:bg-green-500/30 dark:text-green-200",
+type DashApplication = {
+  id: number;
+  name: string;
+  initiatives: DashInitiative[];
 };
 
-const POLL_INTERVAL_MS = 4000;
+type DashStream = {
+  id: number;
+  name: string;
+  sort_order: number;
+  applications: DashApplication[];
+};
 
-export default function Home() {
-  const [tasks, setTasks] = useState<Task[]>([]);
+const RAG_STYLE: Record<Rag, string> = {
+  green: "bg-green-200 text-green-900 dark:bg-green-500/30 dark:text-green-200",
+  amber: "bg-amber-200 text-amber-900 dark:bg-amber-500/30 dark:text-amber-200",
+  red: "bg-red-200 text-red-900 dark:bg-red-500/30 dark:text-red-200",
+};
+
+const RAG_LABEL: Record<Rag, string> = { green: "Green", amber: "Amber", red: "Red" };
+
+const POLL_INTERVAL_MS = 8000;
+
+function countInitiatives(streams: DashStream[]) {
+  return streams.reduce(
+    (sum, s) => sum + s.applications.reduce((a, app) => a + app.initiatives.length, 0),
+    0
+  );
+}
+
+export default function DashboardPage() {
+  const [streams, setStreams] = useState<DashStream[]>([]);
   const [loading, setLoading] = useState(true);
-  const [showDone, setShowDone] = useState(false);
-  const [title, setTitle] = useState("");
-  const [assignee, setAssignee] = useState("");
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState("");
+  const [ragFilter, setRagFilter] = useState<Rag | "all">("all");
+  const [query, setQuery] = useState("");
+  const [showStreamManager, setShowStreamManager] = useState(false);
 
-  const loadTasks = useCallback(async () => {
+  const load = useCallback(async () => {
     try {
-      const res = await fetch("/api/tasks", { cache: "no-store" });
+      const res = await fetch("/api/dashboard", { cache: "no-store" });
       if (!res.ok) return;
       const data = await res.json();
-      setTasks(data.tasks ?? []);
-    } catch {
-      // biarkan data lama tetap tampil kalau gagal fetch sesaat
+      setStreams(data.streams ?? []);
     } finally {
       setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- fetch-on-mount + polling, setState only happens after the async response
-    loadTasks();
-    const interval = setInterval(loadTasks, POLL_INTERVAL_MS);
+    load();
+    const interval = setInterval(load, POLL_INTERVAL_MS);
     return () => clearInterval(interval);
-  }, [loadTasks]);
+  }, [load]);
 
-  async function handleAddTask(e: FormEvent) {
-    e.preventDefault();
-    setError("");
-    if (!title.trim() || !assignee.trim()) {
-      setError("Nama tugas dan nama penanggung jawab wajib diisi.");
-      return;
-    }
+  const q = query.trim().toLowerCase();
+
+  const filteredStreams = streams
+    .map((stream) => ({
+      ...stream,
+      applications: stream.applications
+        .map((app) => ({
+          ...app,
+          initiatives: app.initiatives.filter((init) => {
+            if (ragFilter !== "all" && (init.latestUpdate?.rag ?? "green") !== ragFilter) {
+              return false;
+            }
+            if (!q) return true;
+            return (
+              init.name.toLowerCase().includes(q) ||
+              init.pic.toLowerCase().includes(q) ||
+              app.name.toLowerCase().includes(q)
+            );
+          }),
+        }))
+        .filter((app) => app.initiatives.length > 0),
+    }))
+    .filter((stream) => stream.applications.length > 0);
+
+  return (
+    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 p-4 sm:p-6">
+      <header className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold">PMO Assistant — Dashboard</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
+            {countInitiatives(streams)} initiative dilacak di {streams.length} stream.
+          </p>
+        </div>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={() => setShowStreamManager((v) => !v)}
+            className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium dark:border-slate-600"
+          >
+            Kelola Stream
+          </button>
+          <Link
+            href="/input"
+            className="rounded-lg bg-slate-900 px-3 py-2 text-sm font-medium text-white dark:bg-slate-100 dark:text-slate-900"
+          >
+            + Input Update
+          </Link>
+        </div>
+      </header>
+
+      {showStreamManager && (
+        <StreamManager streams={streams} onChanged={load} />
+      )}
+
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+        <input
+          type="text"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Cari initiative, application, atau PIC…"
+          className="min-w-[200px] flex-1 rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:border-slate-500 dark:border-slate-600 dark:bg-slate-800"
+        />
+        <div className="flex gap-1.5">
+          {(["all", "green", "amber", "red"] as const).map((r) => (
+            <button
+              key={r}
+              type="button"
+              onClick={() => setRagFilter(r)}
+              className={`rounded-full px-3 py-1 text-sm font-medium ${
+                r === "all"
+                  ? "bg-slate-200 text-slate-800 dark:bg-slate-700 dark:text-slate-100"
+                  : RAG_STYLE[r]
+              } ${ragFilter === r ? "ring-2 ring-slate-900 dark:ring-slate-100" : "opacity-60"}`}
+            >
+              {r === "all" ? "Semua" : RAG_LABEL[r]}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {loading ? (
+        <p className="text-sm text-slate-500">Memuat dashboard…</p>
+      ) : streams.length === 0 ? (
+        <p className="text-sm text-slate-500">
+          Belum ada stream. Klik &quot;Kelola Stream&quot; atau mulai dari{" "}
+          <Link href="/input" className="underline">
+            Input Update
+          </Link>
+          .
+        </p>
+      ) : filteredStreams.length === 0 ? (
+        <p className="text-sm text-slate-500">Tidak ada initiative yang cocok dengan filter.</p>
+      ) : (
+        <div className="flex flex-col gap-4">
+          {filteredStreams.map((stream) => (
+            <details
+              key={stream.id}
+              open
+              className="rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900"
+            >
+              <summary className="cursor-pointer px-4 py-3 text-lg font-semibold">
+                {stream.name}
+              </summary>
+              <div className="flex flex-col gap-4 border-t border-slate-200 p-4 dark:border-slate-700">
+                {stream.applications.map((app) => (
+                  <div key={app.id}>
+                    <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                      {app.name}
+                    </h3>
+                    <div className="flex flex-col gap-3">
+                      {app.initiatives.map((init) => (
+                        <InitiativeCard key={init.id} initiative={init} />
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </details>
+          ))}
+        </div>
+      )}
+    </main>
+  );
+}
+
+function InitiativeCard({ initiative }: { initiative: DashInitiative }) {
+  const u = initiative.latestUpdate;
+  return (
+    <div className="rounded-lg border border-slate-200 p-3 dark:border-slate-700">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span className="font-medium">{initiative.name}</span>
+          {initiative.pic && (
+            <span className="ml-2 text-sm text-slate-500 dark:text-slate-400">
+              — {initiative.pic}
+            </span>
+          )}
+        </div>
+        {u ? (
+          <div className="flex items-center gap-2">
+            <span className="text-xs text-slate-400">{u.period_label}</span>
+            <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${RAG_STYLE[u.rag]}`}>
+              {RAG_LABEL[u.rag]}
+            </span>
+          </div>
+        ) : (
+          <span className="rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-700 dark:text-slate-300">
+            Belum ada update
+          </span>
+        )}
+      </div>
+      {u && (
+        <dl className="grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
+          <Field label="Key Highlight" value={u.key_highlight} />
+          <Field label="Progress Last 2 Weeks" value={u.progress_last_2wk} />
+          <Field label="Plan Next 2 Weeks" value={u.plan_next_2wk} />
+          <Field label="Risk / Issue" value={u.risk_issue} />
+          <Field label="Unlocking Needed" value={u.unlocking_needed} className="sm:col-span-2" />
+        </dl>
+      )}
+    </div>
+  );
+}
+
+function Field({
+  label,
+  value,
+  className = "",
+}: {
+  label: string;
+  value: string;
+  className?: string;
+}) {
+  return (
+    <div className={className}>
+      <dt className="text-xs font-semibold uppercase tracking-wide text-slate-400">{label}</dt>
+      <dd className="whitespace-pre-wrap text-slate-700 dark:text-slate-200">{value || "—"}</dd>
+    </div>
+  );
+}
+
+function StreamManager({
+  streams,
+  onChanged,
+}: {
+  streams: DashStream[];
+  onChanged: () => void;
+}) {
+  const [name, setName] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [editingName, setEditingName] = useState("");
+
+  async function addStream() {
+    if (!name.trim()) return;
     setSubmitting(true);
     try {
-      const res = await fetch("/api/tasks", {
+      await fetch("/api/streams", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ title, assignee }),
+        body: JSON.stringify({ name: name.trim() }),
       });
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || "Gagal menambah tugas.");
-      }
-      setTitle("");
-      setAssignee("");
-      await loadTasks();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Gagal menambah tugas.");
+      setName("");
+      onChanged();
     } finally {
       setSubmitting(false);
     }
   }
 
-  async function handleCycleStatus(task: Task) {
-    const currentIndex = STATUS_ORDER.indexOf(task.status);
-    const nextStatus = STATUS_ORDER[(currentIndex + 1) % STATUS_ORDER.length];
-
-    setTasks((prev) =>
-      prev.map((t) => (t.id === task.id ? { ...t, status: nextStatus } : t))
-    );
-
-    try {
-      const res = await fetch(`/api/tasks/${task.id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status: nextStatus }),
-      });
-      if (!res.ok) throw new Error();
-    } catch {
-      loadTasks();
-    }
+  async function move(id: number, direction: "up" | "down") {
+    await fetch(`/api/streams/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ move: direction }),
+    });
+    onChanged();
   }
 
-  const visibleTasks = showDone ? tasks : tasks.filter((t) => t.status !== "done");
+  async function archive(id: number) {
+    await fetch(`/api/streams/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ archived: true }),
+    });
+    onChanged();
+  }
 
-  const grouped = visibleTasks.reduce<Record<string, Task[]>>((acc, task) => {
-    (acc[task.assignee] ??= []).push(task);
-    return acc;
-  }, {});
-
-  const assignees = Object.keys(grouped).sort((a, b) => a.localeCompare(b));
+  async function rename(id: number) {
+    if (!editingName.trim()) return;
+    await fetch(`/api/streams/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: editingName.trim() }),
+    });
+    setEditingId(null);
+    onChanged();
+  }
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-4 sm:p-6">
-      <header>
-        <h1 className="text-2xl font-bold">Papan Tugas Tim</h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400">
-          Tambah tugas, lalu klik status untuk menandai progresnya.
-        </p>
-      </header>
-
-      <form
-        onSubmit={handleAddTask}
-        className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900"
-      >
-        <div className="flex flex-col gap-1">
-          <label htmlFor="title" className="text-sm font-medium">
-            Nama tugas
-          </label>
-          <input
-            id="title"
-            type="text"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder="Contoh: Kirim laporan mingguan"
-            className="rounded-lg border border-slate-300 px-3 py-2 text-base outline-none focus:border-slate-500 dark:border-slate-600 dark:bg-slate-800"
-          />
-        </div>
-        <div className="flex flex-col gap-1">
-          <label htmlFor="assignee" className="text-sm font-medium">
-            Penanggung jawab
-          </label>
-          <input
-            id="assignee"
-            type="text"
-            value={assignee}
-            onChange={(e) => setAssignee(e.target.value)}
-            placeholder="Nama orangnya"
-            className="rounded-lg border border-slate-300 px-3 py-2 text-base outline-none focus:border-slate-500 dark:border-slate-600 dark:bg-slate-800"
-          />
-        </div>
-        {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
-        <button
-          type="submit"
-          disabled={submitting}
-          className="rounded-lg bg-slate-900 px-4 py-2 text-base font-medium text-white active:bg-slate-700 disabled:opacity-50 dark:bg-slate-100 dark:text-slate-900"
-        >
-          {submitting ? "Menambahkan..." : "Tambah Tugas"}
-        </button>
-      </form>
-
-      <label className="flex items-center gap-2 text-sm">
+    <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+      <h2 className="text-sm font-semibold">Kelola Stream</h2>
+      <p className="text-xs text-slate-500 dark:text-slate-400">
+        Stream bisa ditambah, diganti nama, diurutkan ulang, atau diarsipkan kapan saja — tidak
+        perlu ubah kode.
+      </p>
+      <div className="flex flex-col gap-2">
+        {streams.map((stream, idx) => (
+          <div key={stream.id} className="flex items-center gap-2">
+            {editingId === stream.id ? (
+              <>
+                <input
+                  autoFocus
+                  type="text"
+                  value={editingName}
+                  onChange={(e) => setEditingName(e.target.value)}
+                  className="flex-1 rounded-lg border border-slate-300 px-2 py-1 text-sm dark:border-slate-600 dark:bg-slate-800"
+                />
+                <button
+                  type="button"
+                  onClick={() => rename(stream.id)}
+                  className="text-sm font-medium text-slate-900 dark:text-slate-100"
+                >
+                  Simpan
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setEditingId(null)}
+                  className="text-sm text-slate-500"
+                >
+                  Batal
+                </button>
+              </>
+            ) : (
+              <>
+                <span className="flex-1 text-sm">{stream.name}</span>
+                <button
+                  type="button"
+                  disabled={idx === 0}
+                  onClick={() => move(stream.id, "up")}
+                  className="text-sm disabled:opacity-30"
+                >
+                  ↑
+                </button>
+                <button
+                  type="button"
+                  disabled={idx === streams.length - 1}
+                  onClick={() => move(stream.id, "down")}
+                  className="text-sm disabled:opacity-30"
+                >
+                  ↓
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEditingId(stream.id);
+                    setEditingName(stream.name);
+                  }}
+                  className="text-sm text-slate-500 underline"
+                >
+                  Rename
+                </button>
+                <button
+                  type="button"
+                  onClick={() => archive(stream.id)}
+                  className="text-sm text-red-600 underline dark:text-red-400"
+                >
+                  Arsipkan
+                </button>
+              </>
+            )}
+          </div>
+        ))}
+      </div>
+      <div className="flex gap-2 border-t border-slate-200 pt-3 dark:border-slate-700">
         <input
-          type="checkbox"
-          checked={showDone}
-          onChange={(e) => setShowDone(e.target.checked)}
-          className="h-4 w-4"
+          type="text"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="Nama stream baru (mis. Odyssey)"
+          className="flex-1 rounded-lg border border-slate-300 px-3 py-1.5 text-sm dark:border-slate-600 dark:bg-slate-800"
         />
-        Tampilkan yang sudah selesai
-      </label>
-
-      {loading ? (
-        <p className="text-sm text-slate-500">Memuat tugas...</p>
-      ) : assignees.length === 0 ? (
-        <p className="text-sm text-slate-500">
-          Belum ada tugas. Tambahkan tugas pertama di atas.
-        </p>
-      ) : (
-        <div className="flex flex-col gap-5">
-          {assignees.map((name) => (
-            <section key={name}>
-              <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                {name}
-              </h2>
-              <ul className="flex flex-col gap-2">
-                {grouped[name].map((task) => (
-                  <li
-                    key={task.id}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm dark:border-slate-700 dark:bg-slate-900"
-                  >
-                    <span
-                      className={
-                        task.status === "done"
-                          ? "flex-1 text-slate-400 line-through dark:text-slate-500"
-                          : "flex-1"
-                      }
-                    >
-                      {task.title}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => handleCycleStatus(task)}
-                      className={`shrink-0 rounded-full px-3 py-1.5 text-sm font-medium ${STATUS_STYLE[task.status]}`}
-                    >
-                      {STATUS_LABEL[task.status]}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
-      )}
-    </main>
+        <button
+          type="button"
+          onClick={addStream}
+          disabled={submitting || !name.trim()}
+          className="rounded-lg bg-slate-900 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50 dark:bg-slate-100 dark:text-slate-900"
+        >
+          Tambah
+        </button>
+      </div>
+    </div>
   );
 }
