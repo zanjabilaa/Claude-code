@@ -1,4 +1,4 @@
-import { ensureSchema, sql, type Initiative } from "@/lib/db";
+import { ensureSchema, sql, upsertInitiative, type Initiative } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
@@ -36,14 +36,6 @@ export async function POST(request: Request) {
     );
   }
 
-  const [initiative] = (await sql`
-    INSERT INTO initiatives (application_id, name, pic)
-    VALUES (${applicationId}, ${name}, ${pic})
-    ON CONFLICT (application_id, name) DO UPDATE SET
-      pic = CASE WHEN EXCLUDED.pic <> '' THEN EXCLUDED.pic ELSE initiatives.pic END,
-      archived = false
-    RETURNING id, application_id, name, pic, archived, created_at
-  `) as Initiative[];
-
+  const initiative = await upsertInitiative(applicationId, name, pic);
   return Response.json({ initiative }, { status: 201 });
 }

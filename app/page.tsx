@@ -160,13 +160,16 @@ export default function DashboardPage() {
       {loading ? (
         <p className="text-sm text-slate-500">Memuat dashboard…</p>
       ) : streams.length === 0 ? (
-        <p className="text-sm text-slate-500">
-          Belum ada stream. Klik &quot;Kelola Stream&quot; atau mulai dari{" "}
-          <Link href="/input" className="underline">
-            Input Update
-          </Link>
-          .
-        </p>
+        <div className="flex flex-col gap-3 rounded-xl border border-dashed border-slate-300 p-4 text-sm text-slate-500 dark:border-slate-600">
+          <p>
+            Belum ada stream. Isi otomatis dari data tracker Excel, atau mulai dari{" "}
+            <Link href="/input" className="underline">
+              Input Update
+            </Link>
+            .
+          </p>
+          <SeedButton onDone={load} />
+        </div>
       ) : filteredStreams.length === 0 ? (
         <p className="text-sm text-slate-500">Tidak ada initiative yang cocok dengan filter.</p>
       ) : (
@@ -254,6 +257,46 @@ function Field({
     <div className={className}>
       <dt className="text-xs font-semibold uppercase tracking-wide text-slate-400">{label}</dt>
       <dd className="whitespace-pre-wrap text-slate-700 dark:text-slate-200">{value || "—"}</dd>
+    </div>
+  );
+}
+
+function SeedButton({ onDone }: { onDone: () => void }) {
+  const [running, setRunning] = useState(false);
+  const [result, setResult] = useState("");
+  const [error, setError] = useState("");
+
+  async function run() {
+    setRunning(true);
+    setError("");
+    setResult("");
+    try {
+      const res = await fetch("/api/seed", { method: "POST" });
+      if (!res.ok) throw new Error("Gagal mengisi data.");
+      const data = await res.json();
+      setResult(
+        `${data.streamCount} stream, ${data.appCount} application, ${data.initiativeCount} initiative ditambahkan/diperbarui.`
+      );
+      onDone();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Gagal mengisi data.");
+    } finally {
+      setRunning(false);
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-2">
+      <button
+        type="button"
+        onClick={run}
+        disabled={running}
+        className="self-start rounded-lg bg-slate-900 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50 dark:bg-slate-100 dark:text-slate-900"
+      >
+        {running ? "Mengisi data…" : "Isi data awal dari Excel tracker"}
+      </button>
+      {result && <p className="text-sm text-green-700 dark:text-green-400">{result}</p>}
+      {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
     </div>
   );
 }
@@ -406,6 +449,13 @@ function StreamManager({
         >
           Tambah
         </button>
+      </div>
+      <div className="border-t border-slate-200 pt-3 dark:border-slate-700">
+        <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">
+          Sinkronkan ulang Stream/Application/Initiative dari data tracker Excel (aman,
+          tidak akan bikin duplikat — PIC yang sudah diisi manual tetap dipertahankan).
+        </p>
+        <SeedButton onDone={onChanged} />
       </div>
     </div>
   );

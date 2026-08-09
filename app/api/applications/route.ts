@@ -1,4 +1,4 @@
-import { ensureSchema, sql, type Application } from "@/lib/db";
+import { ensureSchema, sql, upsertApplication, type Application } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
@@ -34,12 +34,6 @@ export async function POST(request: Request) {
     );
   }
 
-  const [application] = (await sql`
-    INSERT INTO applications (stream_id, name)
-    VALUES (${streamId}, ${name})
-    ON CONFLICT (stream_id, name) DO UPDATE SET name = EXCLUDED.name
-    RETURNING id, stream_id, name, created_at
-  `) as Application[];
-
+  const application = await upsertApplication(streamId, name);
   return Response.json({ application }, { status: 201 });
 }

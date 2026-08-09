@@ -1,4 +1,4 @@
-import { ensureSchema, sql, type Stream } from "@/lib/db";
+import { ensureSchema, sql, upsertStream, type Stream } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
@@ -22,16 +22,6 @@ export async function POST(request: Request) {
     return Response.json({ error: "Nama stream wajib diisi." }, { status: 400 });
   }
 
-  const [{ next_order }] = (await sql`
-    SELECT COALESCE(MAX(sort_order), 0) + 1 AS next_order FROM streams
-  `) as { next_order: number }[];
-
-  const [stream] = (await sql`
-    INSERT INTO streams (name, sort_order)
-    VALUES (${name}, ${next_order})
-    ON CONFLICT (name) DO UPDATE SET archived = false
-    RETURNING id, name, sort_order, archived, created_at
-  `) as Stream[];
-
+  const stream = await upsertStream(name);
   return Response.json({ stream }, { status: 201 });
 }

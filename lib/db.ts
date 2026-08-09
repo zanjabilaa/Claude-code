@@ -121,3 +121,46 @@ export type Update = {
   unlocking_needed: string;
   created_at: string;
 };
+
+export async function upsertStream(name: string): Promise<Stream> {
+  const [{ next_order }] = (await sql`
+    SELECT COALESCE(MAX(sort_order), 0) + 1 AS next_order FROM streams
+  `) as { next_order: number }[];
+
+  const [stream] = (await sql`
+    INSERT INTO streams (name, sort_order)
+    VALUES (${name}, ${next_order})
+    ON CONFLICT (name) DO UPDATE SET archived = false
+    RETURNING id, name, sort_order, archived, created_at
+  `) as Stream[];
+  return stream;
+}
+
+export async function upsertApplication(
+  streamId: number,
+  name: string
+): Promise<Application> {
+  const [application] = (await sql`
+    INSERT INTO applications (stream_id, name)
+    VALUES (${streamId}, ${name})
+    ON CONFLICT (stream_id, name) DO UPDATE SET name = EXCLUDED.name
+    RETURNING id, stream_id, name, created_at
+  `) as Application[];
+  return application;
+}
+
+export async function upsertInitiative(
+  applicationId: number,
+  name: string,
+  pic: string
+): Promise<Initiative> {
+  const [initiative] = (await sql`
+    INSERT INTO initiatives (application_id, name, pic)
+    VALUES (${applicationId}, ${name}, ${pic})
+    ON CONFLICT (application_id, name) DO UPDATE SET
+      pic = CASE WHEN EXCLUDED.pic <> '' THEN EXCLUDED.pic ELSE initiatives.pic END,
+      archived = false
+    RETURNING id, application_id, name, pic, archived, created_at
+  `) as Initiative[];
+  return initiative;
+}
