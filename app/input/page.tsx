@@ -293,12 +293,20 @@ export default function InputPage() {
             Isi update biweekly untuk satu initiative.
           </p>
         </div>
-        <Link
-          href="/"
-          className="text-sm font-medium text-slate-600 underline dark:text-slate-300"
-        >
-          Ke Dashboard
-        </Link>
+        <div className="flex gap-3">
+          <Link
+            href="/"
+            className="text-sm font-medium text-slate-600 underline dark:text-slate-300"
+          >
+            Ke Dashboard
+          </Link>
+          <Link
+            href="/timeline"
+            className="text-sm font-medium text-slate-600 underline dark:text-slate-300"
+          >
+            Timeline
+          </Link>
+        </div>
       </header>
 
       <form

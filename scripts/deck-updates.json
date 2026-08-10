@@ -1,5 +1,121 @@
 [
   {
+    "stream": "BRAVE",
+    "periodLabel": "27 Jul – 7 Aug 2026 (W31-W32)",
+    "entries": [
+      {
+        "application": "SAP",
+        "initiative": "Integration of User Access Validity End Date",
+        "pic": "Alfi",
+        "rag": "green",
+        "keyHighlight": "In progress development.",
+        "progressLast2wk": "",
+        "planNext2wk": "",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      },
+      {
+        "application": "SAP",
+        "initiative": "Additional Logic for ATP Confirmation (Improvement)",
+        "pic": "Fahmi",
+        "rag": "green",
+        "keyHighlight": "Start detailing requirement & development this week.",
+        "progressLast2wk": "",
+        "planNext2wk": "",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      },
+      {
+        "application": "SAP",
+        "initiative": "Update Delivery Order to Retain Unfulfilled Items with Quantity 0",
+        "pic": "Fahmi",
+        "rag": "amber",
+        "keyHighlight": "Delay, supposed to start last week.",
+        "progressLast2wk": "",
+        "planNext2wk": "",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      },
+      {
+        "application": "SAP",
+        "initiative": "Print out GR menggunakan nama dagang",
+        "pic": "Rani",
+        "rag": "green",
+        "keyHighlight": "Start dev this week.",
+        "progressLast2wk": "",
+        "planNext2wk": "",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      },
+      {
+        "application": "SAP",
+        "initiative": "Ad-hoc & Recurring Inspection Integration",
+        "pic": "Rama",
+        "rag": "red",
+        "keyHighlight": "",
+        "progressLast2wk": "Hold due to blocker.",
+        "planNext2wk": "TBC.",
+        "riskIssue": "Waiting for development on FRO side.",
+        "unlockingNeeded": "Timeline from Mas Vergi."
+      },
+      {
+        "application": "SAP",
+        "initiative": "Improvement for NDC-Malaysia Shipment Cost for Sea Freight",
+        "pic": "Pras",
+        "rag": "amber",
+        "keyHighlight": "",
+        "progressLast2wk": "Not started yet.",
+        "planNext2wk": "Discuss whether to go ahead with this change, as the frequency of the transaction is supposedly quite small.",
+        "riskIssue": "Delay due to resource reallocation to more urgent CR.",
+        "unlockingNeeded": "-"
+      },
+      {
+        "application": "SAP",
+        "initiative": "New Purchasing Realignment and Structure Enhancement",
+        "pic": "Berli",
+        "rag": "red",
+        "keyHighlight": "",
+        "progressLast2wk": "Complete development & UAT.",
+        "planNext2wk": "Go live preparation & go live.",
+        "riskIssue": "Business readiness.",
+        "unlockingNeeded": "Go live plan from business side."
+      },
+      {
+        "application": "SAP",
+        "initiative": "Cashflow by Entity",
+        "pic": "Siska",
+        "rag": "red",
+        "keyHighlight": "",
+        "progressLast2wk": "UAT. Lock Requirement.",
+        "planNext2wk": "Generate new timeline.",
+        "riskIssue": "Scope creep.",
+        "unlockingNeeded": "New timeline from consultant."
+      },
+      {
+        "application": "SAP SAC",
+        "initiative": "15 Dashboards",
+        "pic": "Linna",
+        "rag": "red",
+        "keyHighlight": "",
+        "progressLast2wk": "UAT. Lock Requirement.",
+        "planNext2wk": "Generate new timeline.",
+        "riskIssue": "Scope creep.",
+        "unlockingNeeded": "New timeline from consultant."
+      },
+      {
+        "application": "SAP GRC",
+        "initiative": "Cash flow, top down, country",
+        "pic": "Zaki",
+        "rag": "red",
+        "keyHighlight": "",
+        "progressLast2wk": "UAT. Lock Requirement.",
+        "planNext2wk": "Generate new timeline.",
+        "riskIssue": "Scope creep.",
+        "unlockingNeeded": "New timeline from consultant."
+      }
+    ]
+  },
+  {
     "stream": "Consumer",
     "periodLabel": "27 Jul – 7 Aug 2026 (W31-W32)",
     "entries": [
@@ -8,7 +124,7 @@
         "initiative": "Global Website Wardah",
         "pic": "Gia",
         "rag": "green",
-        "keyHighlight": "On Going: Conducting Workshop Design (Target: TBC). Finalizing FE Development Planning for Revamped & Existing Websites (Target: 14/08). Next action: Realign project timeline with RGB team (Target: 14/08).",
+        "keyHighlight": "On Going: Conducting Workshop Design (Target: TBC). Finalizing FE Development Planning for Revamped & Existing Websites (Target: 14/08). Unlocking: PIC Business to handle (done – Alif Kartika, Tara). Next action: Realign project timeline with RGB team to achieve live week 30 (Target: 14/08).",
         "progressLast2wk": "",
         "planNext2wk": "",
         "riskIssue": "",
@@ -19,7 +135,7 @@
         "initiative": "Global Website Labore",
         "pic": "Dennis",
         "rag": "green",
-        "keyHighlight": "Next Action: Follow up Quotation Sign-Off from DT/Brand (Target: 14/08). Schedule Project Kick-Off for Next Week (Target: 14/08).",
+        "keyHighlight": "Next Action: Follow up Quotation Sign-Off from DT/Brand (Target: 14/08). Schedule Project Kick-Off (Target: 14/08).",
         "progressLast2wk": "",
         "planNext2wk": "",
         "riskIssue": "",
@@ -93,7 +209,7 @@
       },
       {
         "application": "Emina Beauty AI",
-        "initiative": "UU PDP Pilot: Emina Beauty AI",
+        "initiative": "UU PDP Pilot: Emina Beauty AI (Design)",
         "pic": "Gia",
         "rag": "green",
         "keyHighlight": "On Going: Assess and design UI/UX development by MBH team (Target: 14/08).",
@@ -104,7 +220,7 @@
       },
       {
         "application": "Emina Beauty AI",
-        "initiative": "Emina Beauty AI - Phase 3",
+        "initiative": "Emina Beauty AI - Phase 3 (Design)",
         "pic": "Gia",
         "rag": "green",
         "keyHighlight": "On Going: Assessing Quotation with Procurement Team (Target: 14/08).",
@@ -215,12 +331,345 @@
       {
         "application": "Trend Signal Wagge",
         "initiative": "Keyword Radar and Video Analysis",
-        "pic": "Rafi",
+        "pic": "Rafi intern",
         "rag": "amber",
         "keyHighlight": "",
         "progressLast2wk": "Gather feedback from user (29/07). Discuss Trend scoring (07/08).",
         "planNext2wk": "Video and creator scraping by Data team. Video analyzer – BMS extraction enhancement by Data team.",
         "riskIssue": "Issue: 2-Week Schedule Delay — requirement changes require data logic redesign. Mitigation: Prioritize data logic development and adjust testing timeline.",
+        "unlockingNeeded": "-"
+      }
+    ]
+  },
+  {
+    "stream": "EDS",
+    "periodLabel": "27 Jul – 7 Aug 2026 (W31-W32)",
+    "entries": [
+      {
+        "application": "-",
+        "initiative": "Price and Promo Monitoring Dashboard",
+        "pic": "Lia (Fuad)",
+        "rag": "amber",
+        "keyHighlight": "[Completed 16/07] Final Agreement Document completed; currently aligning on the final project direction. [Ongoing – 12/08] Project ownership transition with Data Team is in progress. [Next action – W34] Business discussion to finalize project direction and next steps. [Next action – W34] Explore alternative local vendors with solutions more aligned with business requirements.",
+        "progressLast2wk": "Agreement with Mindsite.",
+        "planNext2wk": "Discussion with Data Team.",
+        "riskIssue": "No Budget from Commercial Team if 1 Year Agreement. Take more time development from DA (due to priority project).",
+        "unlockingNeeded": "Possibility budget from IT (Mba Chichi/Mas Reddy). Prioritization from DA (Mba Bena/Ala)."
+      },
+      {
+        "application": "-",
+        "initiative": "WFM Project (scope: absensi and payroll freelance third party)",
+        "pic": "Lia (Kevi, Rijal)",
+        "rag": "green",
+        "keyHighlight": "[Completed 06/08] Vendor Security & Infrastructure Assessment completed. [Next action – W33] CI and Security teams to complete the final assessment and provide feedback.",
+        "progressLast2wk": "",
+        "planNext2wk": "",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      },
+      {
+        "application": "-",
+        "initiative": "RPA Project (scope: daily marketplace report)",
+        "pic": "Lia – Nia (Evelyn)",
+        "rag": "green",
+        "keyHighlight": "[Completed] Agreed for Scope Project. [Next action] Discussion with Team Data and Commercial.",
+        "progressLast2wk": "",
+        "planNext2wk": "",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      },
+      {
+        "application": "Magpie",
+        "initiative": "WA Commerce – Wardah",
+        "pic": "Lia",
+        "rag": "amber",
+        "keyHighlight": "",
+        "progressLast2wk": "Listing Product and Set Promo. Asset Content for Communication to External (Social Media). On Going: Prepare Business Case.",
+        "planNext2wk": "Propose Business Case for Pak Ila.",
+        "riskIssue": "Delay go live due to approval new channel (Pak Ila).",
+        "unlockingNeeded": "Escalate approval."
+      }
+    ]
+  },
+  {
+    "stream": "FATL",
+    "periodLabel": "27 Jul – 7 Aug 2026 (W31-W32)",
+    "entries": [
+      {
+        "application": "TFM & MARS, SWIFT, SAP FM, MAGPIE, GRO",
+        "initiative": "NJ Budget Management",
+        "pic": "Indita",
+        "rag": "amber",
+        "keyHighlight": "Waiting for consultant assessment: saat ini potensi menggunakan Standard Price MLAC. To continue discuss: how SWIFT able to perform budget checking.",
+        "progressLast2wk": "",
+        "planNext2wk": "",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      },
+      {
+        "application": "SCM Portal – Web Tukar Faktur",
+        "initiative": "AI 3 Way Match",
+        "pic": "Indita",
+        "rag": "green",
+        "keyHighlight": "Continue POC after AI Tax Code Validation.",
+        "progressLast2wk": "",
+        "planNext2wk": "",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      },
+      {
+        "application": "PARAPAY",
+        "initiative": "[Treasury & Cash Management] Fast Track Settlement via VA",
+        "pic": "Syanara",
+        "rag": "green",
+        "keyHighlight": "[Completed] Assessment API Fastpay and Doku. [To unlock] Decide Fastpay or Doku.",
+        "progressLast2wk": "",
+        "planNext2wk": "",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      },
+      {
+        "application": "Budgeting System / FMS (Integrated TFM, MARS, Customer Claim)",
+        "initiative": "Budgeting System / FMS",
+        "pic": "Puspa",
+        "rag": "green",
+        "keyHighlight": "[Completed] Breakdown TFM and MARS features. [To do] Design based on BPO priority. Plan start development September 2026.",
+        "progressLast2wk": "",
+        "planNext2wk": "",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      }
+    ]
+  },
+  {
+    "stream": "SC - Deliver",
+    "periodLabel": "27 Jul – 7 Aug 2026 (W31-W32)",
+    "entries": [
+      {
+        "application": "SWIFT",
+        "initiative": "EPIC 10 - Approval & Notification",
+        "pic": "Arifin",
+        "rag": "green",
+        "keyHighlight": "",
+        "progressLast2wk": "",
+        "planNext2wk": "",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      },
+      {
+        "application": "SWIFT",
+        "initiative": "EPIC 11 - SAP Integration",
+        "pic": "Arifin",
+        "rag": "green",
+        "keyHighlight": "",
+        "progressLast2wk": "",
+        "planNext2wk": "",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      },
+      {
+        "application": "SWIFT",
+        "initiative": "EPIC 12: Budget and ATP Tracking",
+        "pic": "Arifin",
+        "rag": "green",
+        "keyHighlight": "",
+        "progressLast2wk": "",
+        "planNext2wk": "",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      },
+      {
+        "application": "SWIFT",
+        "initiative": "EPIC 13 - Budget API Service",
+        "pic": "Arifin",
+        "rag": "green",
+        "keyHighlight": "",
+        "progressLast2wk": "",
+        "planNext2wk": "",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      },
+      {
+        "application": "ShipGo",
+        "initiative": "Dashboard",
+        "pic": "Rafi",
+        "rag": "green",
+        "keyHighlight": "",
+        "progressLast2wk": "",
+        "planNext2wk": "",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      },
+      {
+        "application": "ShipGo",
+        "initiative": "TMS Phase 1",
+        "pic": "Rafi",
+        "rag": "red",
+        "keyHighlight": "",
+        "progressLast2wk": "Conducted risk assessment meeting. Defined initial CIA (Change Impact Analysis) ratings for the new ShipGo business processes.",
+        "planNext2wk": "W33: Finalize and validate CIA ratings with all impacted departments. W34: Finalize roll-out plan following CIA rating validation. W34: Complete all Epic development by 21 Aug. W34: Prepare training module for the upcoming rollout.",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      }
+    ]
+  },
+  {
+    "stream": "SC - Make",
+    "periodLabel": "27 Jul – 7 Aug 2026 (W31-W32)",
+    "entries": [
+      {
+        "application": "FRO",
+        "initiative": "Smart Manufacturing Phase 1 - OEE Dashboard",
+        "pic": "Vergi, Budi",
+        "rag": "red",
+        "keyHighlight": "",
+        "progressLast2wk": "[FRO] OEE Dashboard – Master Data: 1-week delay (½ sprint), ongoing, due to completion of the Reject Master Data. [SCADA Ignition] PO released and GRN completed. Down payment (DP) currently being processed. SPK being finalized with Legal following minor vendor feedback. Open PLC process initiated for IWK (Thai) Limited, FGI (Fillomatic Global Industries), and Syspex to enable more comprehensive machine output data for SCADA integration. PR for Open PLC – IWK & Syspex submitted. FGI vendor technician visit scheduled to inspect the Omron PLC.",
+        "planNext2wk": "[FRO] W33: Complete Reject Master Data; align with Engineering Lead for QA, internal testing, and UAT. W34: Start development OEE Dashboard for Operator. W49: Prepare training for Pilot 5 Lines at J2 after Operator Dashboard development. [SCADA Ignition] W33: Conduct initial workshop with vendor (tentative execution after 17 Aug). Finalize SPK with Legal. Continue PLC assessment for IWK, Syspex, and FGI. Continue DP payment processing.",
+        "riskIssue": "[SCADA Ignition] Physical server delivery delay due to global RAM & VGA supply issues. Long PLC configuration lead time for some machines (based on previous OPC UA experience in Iso Tank). Open PLC procurement for IWK & FGI not yet released — still at PR stage.",
+        "unlockingNeeded": "MCS support is required to coordinate and facilitate training for all J2 operators."
+      },
+      {
+        "application": "CMMS",
+        "initiative": "Smart Manufacturing Phase 2 - Predictive Maintenance",
+        "pic": "Vergi",
+        "rag": "green",
+        "keyHighlight": "",
+        "progressLast2wk": "",
+        "planNext2wk": "",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      },
+      {
+        "application": "BR Online",
+        "initiative": "Smart Manufacturing Phase 3 - Recipe & Batch Control",
+        "pic": "Vergi",
+        "rag": "green",
+        "keyHighlight": "",
+        "progressLast2wk": "",
+        "planNext2wk": "",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      },
+      {
+        "application": "BR Online",
+        "initiative": "Stage 1 : Establish Recipe Olah",
+        "pic": "Vergi",
+        "rag": "amber",
+        "keyHighlight": "",
+        "progressLast2wk": "Development is on track under the 1-resource scenario, with Go-Live targeted for W44 (ongoing).",
+        "planNext2wk": "Development (ongoing).",
+        "riskIssue": "-",
+        "unlockingNeeded": "Timeline acceleration requested by Pak Sabron: current BR Online target is W44 (Oct), business expects the solution ready by January. To support the accelerated timeline and recipe integration with the machine, additional BOCCARD vendor support is required, as the current team has only 1 development resource. BOCCARD can support connecting and controlling recipe data to the machine; integration requires API connectivity, which may add development effort and duration. Action: Alignment BD & TPO."
+      },
+      {
+        "application": "Paramall",
+        "initiative": "Paramall: Expansion Marketplace",
+        "pic": "Ihza",
+        "rag": "green",
+        "keyHighlight": "Completed: Marketplace Exploration — Shopee: Assessed Shopee B2B marketplace capability against Paramall requirements. Current solution does not support the required B2B approval workflow and operates primarily with a voucher-based model. Custom development is estimated to take >1 year, while Shopee currently does not offer a dedicated B2B platform. Astro: Conducted initial briefing with Astro to assess their capability and fit with Paramall requirements. Astro has prior B2B partnership experience and is currently assessing the detailed requirements. Next Action: Continue follow-up discussion with Astro to validate solution fit, workflow capability, and implementation approach. Explore other marketplace for B2B.",
+        "progressLast2wk": "",
+        "planNext2wk": "",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      },
+      {
+        "application": "Paramall",
+        "initiative": "SAP - Paramall Integration Stage 2",
+        "pic": "Ihza",
+        "rag": "amber",
+        "keyHighlight": "",
+        "progressLast2wk": "[Completed, 7 Aug] Training material. [Completed, 7 Aug] Send placeholder gladi & socialization. [Ongoing, 10 Aug] Final coordination with CorComm for communication blast. [Ongoing, 10 Aug] Request YouTube live streaming link & Zoom meeting to HR.",
+        "planNext2wk": "[14 Aug] Conduct Paramall socialization for all Paragonians and share Go-Live communication. [14 Aug] SAP deployment. [16 Aug] Paramall deployment. [17 Aug] Target Go-Live – Paramall Integration Stage 2. [10 Aug] Send invitation Paramall socialization.",
+        "riskIssue": "Delay: Initial Go Live di tgl 7 Aug, ditunda karena waiting for user, vendor sakit dan ke hold, communication pending ke Corcomm.",
+        "unlockingNeeded": "Follow up to Corcomm if communication WA sent to review."
+      }
+    ]
+  },
+  {
+    "stream": "SC - Plan",
+    "periodLabel": "27 Jul – 7 Aug 2026 (W31-W32)",
+    "entries": [
+      {
+        "application": "Supplier Hub",
+        "initiative": "Supplier Hub",
+        "pic": "Vergi, Levi",
+        "rag": "green",
+        "keyHighlight": "",
+        "progressLast2wk": "[Completed, 6 Aug] Project Kick-Off. [Ongoing, W32] Start developing PRD (Product Requirement Document) for: Supplier Registration & Onboarding; Order Collaboration. [Ongoing, W33] Eng Lead assess RNI, back with mandays & resources needed.",
+        "planNext2wk": "[Ongoing, W33] Assess Supplier Hub platform developed by Pak JJ. [Ongoing, W33] Start developing PRD for: Supplier Registration & Onboarding; Order Collaboration. [W34] Conduct 2 gap analysis sessions with Procurement and Material Planner to assess business requirements.",
+        "riskIssue": "-",
+        "unlockingNeeded": "Dedicated resource is required; resource is currently vacant."
+      },
+      {
+        "application": "IBP",
+        "initiative": "IR Planning, Actuals & Simulations",
+        "pic": "Levi",
+        "rag": "green",
+        "keyHighlight": "[Completed, 4 Aug] Just capturing the pain point last week with Mas Riefky. [Next action] Scheduling discussions with SL team that handles demand sensing to understand the current logic, calculation, and how they do it.",
+        "progressLast2wk": "",
+        "planNext2wk": "",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      },
+      {
+        "application": "IBP",
+        "initiative": "Supply Planning Brain Engine Phase 2 (ROP & SS Adjustment)",
+        "pic": "Levi",
+        "rag": "green",
+        "keyHighlight": "[Completed, 6 Aug] System replication is created for ZPEE005 and ZPEE006, and some current calculation is clarified last Thu. [Next action] Will conduct separate discussion with material planning for understanding the ZPEE007 systems replication and calculation.",
+        "progressLast2wk": "",
+        "planNext2wk": "",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      },
+      {
+        "application": "Integrated Inventory System",
+        "initiative": "Smart Inventory Management",
+        "pic": "Levi",
+        "rag": "green",
+        "keyHighlight": "[Ongoing] Systems architecture currently planned, User requirement is defined; will conduct discussions with TPO for Deliver (Arifin) and Odyssey Team this week.",
+        "progressLast2wk": "",
+        "planNext2wk": "",
+        "riskIssue": "",
+        "unlockingNeeded": ""
+      }
+    ]
+  },
+  {
+    "stream": "Cloud & Infrastructure",
+    "periodLabel": "27 Jul – 7 Aug 2026 (W31-W32)",
+    "entries": [
+      {
+        "application": "Network & Infra",
+        "initiative": "Network Refreshment - Huawei for Buildings P2, P3 & P6",
+        "pic": "Ilham - Gatzy",
+        "rag": "green",
+        "keyHighlight": "",
+        "progressLast2wk": "Vendor selection: P2 & P6 (Berca), P3 (Multipolar) (24/07). PO Release (03/08).",
+        "planNext2wk": "Conduct Kick Off Meeting: P2 & P6 (11/08), P3 (10/08). Site Survey for Access Point replacement and final design topology (W33-W34).",
+        "riskIssue": "-",
+        "unlockingNeeded": "-"
+      },
+      {
+        "application": "Network & Infra",
+        "initiative": "Access Point Refreshment - Innovation Hub P5",
+        "pic": "Ilham - Fattah",
+        "rag": "green",
+        "keyHighlight": "",
+        "progressLast2wk": "1st Floor Mounting 5 Access Point (30/07). Integration Access Point with existing switch (03/08).",
+        "planNext2wk": "Vendor Selection: Raise PR for Switch 2nd Floor (10/05). Alignment of the timeline with CREM (W33).",
+        "riskIssue": "-",
+        "unlockingNeeded": "-"
+      },
+      {
+        "application": "Network & Infra",
+        "initiative": "Network Deployment - Rent Office M Center",
+        "pic": "Ilham - Gatzy",
+        "rag": "green",
+        "keyHighlight": "",
+        "progressLast2wk": "Survey with CREM (07/08).",
+        "planNext2wk": "Design for Network Layout (12/08). Vendor selection: Option Integrasia and iForte (existing vendor building) (W33-W34).",
+        "riskIssue": "-",
         "unlockingNeeded": "-"
       }
     ]

@@ -82,10 +82,25 @@ async function createSchema() {
       created_at TIMESTAMPTZ NOT NULL DEFAULT now()
     )
   `;
+  // One cell of the monthly Gantt-style "Project Active" view per initiative.
+  // Directly editable (click to cycle) rather than derived from target dates,
+  // since the Excel tracker has no Go-Live target date columns to compute it from.
+  await sql`
+    CREATE TABLE IF NOT EXISTS timeline_entries (
+      id SERIAL PRIMARY KEY,
+      initiative_id INT NOT NULL REFERENCES initiatives(id) ON DELETE CASCADE,
+      year INT NOT NULL,
+      month INT NOT NULL CHECK (month BETWEEN 1 AND 12),
+      status TEXT NOT NULL CHECK (status IN ('dev_uat', 'prep_golive_golive', 'hypercare', 'delay')),
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+      UNIQUE(initiative_id, year, month)
+    )
+  `;
   await sql`CREATE INDEX IF NOT EXISTS applications_stream_id_idx ON applications(stream_id)`;
   await sql`CREATE INDEX IF NOT EXISTS initiatives_application_id_idx ON initiatives(application_id)`;
   await sql`CREATE INDEX IF NOT EXISTS updates_initiative_id_idx ON updates(initiative_id)`;
   await sql`CREATE INDEX IF NOT EXISTS updates_created_at_idx ON updates(created_at)`;
+  await sql`CREATE INDEX IF NOT EXISTS timeline_entries_initiative_year_idx ON timeline_entries(initiative_id, year)`;
 }
 
 export function ensureSchema() {
@@ -134,6 +149,16 @@ export type Update = {
   risk_issue: string;
   unlocking_needed: string;
   created_at: string;
+};
+
+export type TimelineStatus = "dev_uat" | "prep_golive_golive" | "hypercare" | "delay";
+
+export type TimelineEntry = {
+  id: number;
+  initiative_id: number;
+  year: number;
+  month: number;
+  status: TimelineStatus;
 };
 
 export async function upsertStream(name: string): Promise<Stream> {
@@ -215,7 +240,8 @@ export async function findInitiativeIdByNameInStream(
     JOIN applications ON applications.id = initiatives.application_id
     JOIN streams ON streams.id = applications.stream_id
     WHERE streams.name = ${streamName}
-      AND lower(trim(initiatives.name)) = lower(trim(${initiativeName}))
+      AND lower(regexp_replace(trim(initiatives.name), '\s+', ' ', 'g'))
+        = lower(regexp_replace(trim(${initiativeName}), '\s+', ' ', 'g'))
     LIMIT 1
   `) as { id: number }[];
   return row?.id ?? null;
@@ -246,4 +272,37 @@ export async function insertUpdate(
               plan_next_2wk, risk_issue, unlocking_needed, created_at
   `) as Update[];
   return update;
+}
+
+export async function getTimelineForYear(year: number): Promise<TimelineEntry[]> {
+  return (await sql`
+    SELECT id, initiative_id, year, month, status FROM timeline_entries
+    WHERE year = ${year}
+  `) as TimelineEntry[];
+}
+
+export async function setTimelineEntry(
+  initiativeId: number,
+  year: number,
+  month: number,
+  status: TimelineStatus
+): Promise<TimelineEntry> {
+  const [entry] = (await sql`
+    INSERT INTO timeline_entries (initiative_id, year, month, status)
+    VALUES (${initiativeId}, ${year}, ${month}, ${status})
+    ON CONFLICT (initiative_id, year, month) DO UPDATE SET status = EXCLUDED.status
+    RETURNING id, initiative_id, year, month, status
+  `) as TimelineEntry[];
+  return entry;
+}
+
+export async function clearTimelineEntry(
+  initiativeId: number,
+  year: number,
+  month: number
+): Promise<void> {
+  await sql`
+    DELETE FROM timeline_entries
+    WHERE initiative_id = ${initiativeId} AND year = ${year} AND month = ${month}
+  `;
 }

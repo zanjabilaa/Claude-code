@@ -122,6 +122,12 @@ export default function DashboardPage() {
             Kelola Stream
           </button>
           <Link
+            href="/timeline"
+            className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium dark:border-slate-600"
+          >
+            Timeline
+          </Link>
+          <Link
             href="/input"
             className="rounded-lg bg-slate-900 px-3 py-2 text-sm font-medium text-white dark:bg-slate-100 dark:text-slate-900"
           >
@@ -352,7 +358,7 @@ function ImportDeckButton({ onDone }: { onDone: () => void }) {
         disabled={running}
         className="self-start rounded-lg bg-slate-900 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50 dark:bg-slate-100 dark:text-slate-900"
       >
-        {running ? "Mengisi update…" : "Isi update dari deck PMO Biweekly (Consumer)"}
+        {running ? "Mengisi update…" : "Isi update dari deck PMO Biweekly"}
       </button>
       {result && <p className="text-sm text-green-700 dark:text-green-400">{result}</p>}
       {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
@@ -590,8 +596,9 @@ function StreamManager({
       <div className="border-t border-slate-200 pt-3 dark:border-slate-700">
         <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">
           Isi Key Highlight/Progress/Plan/Risk/Unlocking dari data yang sudah ditulis di
-          deck PMO Biweekly (saat ini baru stream Consumer yang terisi di deck — aman
-          diklik berkali-kali, tiap klik menambah entri update baru).
+          deck PMO Biweekly terbaru (BRAVE, Consumer, EDS, FATL, Supply Chain, Cloud &amp;
+          Infra — stream yang masih placeholder di deck otomatis dilewati). Aman diklik
+          berkali-kali, tiap klik menambah entri update baru.
         </p>
         <ImportDeckButton onDone={onChanged} />
       </div>

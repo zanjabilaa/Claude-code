@@ -20,6 +20,10 @@ lihat dashboard.
   beserta status RAG & Phase-nya, tanpa input manual satu-satu. Aman diulang tiap
   tracker-nya di-update — parsing terjadi di browser, file tidak pernah disimpan di
   server.
+- **Timeline (`/timeline`)** — tampilan Gantt bulanan per initiative (Jan-Des), tiap sel
+  bulan diklik langsung untuk ganti status (kosong → Dev/UAT → Prep Go Live/Go Live →
+  Hypercare → Delay). Ini data yang diisi manual di dalam aplikasi (bukan diturunkan dari
+  Excel), karena tracker sumbernya tidak punya kolom tanggal target Go-Live.
 
 **Belum ada di MVP ini (sengaja ditunda):** auto-generate ke deck PowerPoint, dan
 notifikasi follow-up untuk risk/action item. Untuk sekarang, isi deck biweekly tetap
