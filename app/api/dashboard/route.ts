@@ -27,7 +27,8 @@ export async function GET() {
   `) as Application[];
 
   const initiatives = (await sql`
-    SELECT id, application_id, name, pic, archived, created_at FROM initiatives
+    SELECT id, application_id, name, pic, current_rag, current_phase, archived, created_at
+    FROM initiatives
     WHERE archived = false
     ORDER BY name ASC
   `) as Initiative[];

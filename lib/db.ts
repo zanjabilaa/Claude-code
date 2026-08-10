@@ -56,6 +56,18 @@ async function createSchema() {
       UNIQUE(application_id, name)
     )
   `;
+  // current_rag/current_phase reflect the Excel tracker's status as of the last
+  // import — distinct from `updates.rag`, which is the RAG attached to a specific
+  // biweekly narrative report. Added via ALTER so it backfills on already-deployed
+  // databases without a separate migration step.
+  await sql`
+    ALTER TABLE initiatives
+      ADD COLUMN IF NOT EXISTS current_rag TEXT NOT NULL DEFAULT 'green'
+        CHECK (current_rag IN ('green', 'amber', 'red'))
+  `;
+  await sql`
+    ALTER TABLE initiatives ADD COLUMN IF NOT EXISTS current_phase TEXT NOT NULL DEFAULT ''
+  `;
   await sql`
     CREATE TABLE IF NOT EXISTS updates (
       id SERIAL PRIMARY KEY,
@@ -105,6 +117,8 @@ export type Initiative = {
   application_id: number;
   name: string;
   pic: string;
+  current_rag: Rag;
+  current_phase: string;
   archived: boolean;
   created_at: string;
 };
@@ -160,7 +174,30 @@ export async function upsertInitiative(
     ON CONFLICT (application_id, name) DO UPDATE SET
       pic = CASE WHEN EXCLUDED.pic <> '' THEN EXCLUDED.pic ELSE initiatives.pic END,
       archived = false
-    RETURNING id, application_id, name, pic, archived, created_at
+    RETURNING id, application_id, name, pic, current_rag, current_phase, archived, created_at
+  `) as Initiative[];
+  return initiative;
+}
+
+// Used by the Excel tracker import: unlike upsertInitiative(), this always
+// overwrites current_rag/current_phase, since a fresh Excel upload is meant
+// to refresh the tracker status regardless of what was there before.
+export async function upsertInitiativeStatus(
+  applicationId: number,
+  name: string,
+  pic: string,
+  rag: Rag,
+  phase: string
+): Promise<Initiative> {
+  const [initiative] = (await sql`
+    INSERT INTO initiatives (application_id, name, pic, current_rag, current_phase)
+    VALUES (${applicationId}, ${name}, ${pic}, ${rag}, ${phase})
+    ON CONFLICT (application_id, name) DO UPDATE SET
+      pic = CASE WHEN EXCLUDED.pic <> '' THEN EXCLUDED.pic ELSE initiatives.pic END,
+      current_rag = EXCLUDED.current_rag,
+      current_phase = EXCLUDED.current_phase,
+      archived = false
+    RETURNING id, application_id, name, pic, current_rag, current_phase, archived, created_at
   `) as Initiative[];
   return initiative;
 }

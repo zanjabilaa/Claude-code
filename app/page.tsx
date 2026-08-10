@@ -1,8 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Rag } from "@/lib/db";
+import { parseTrackerWorkbook } from "@/lib/excel-import";
 
 type Update = {
   id: number;
@@ -20,6 +21,8 @@ type DashInitiative = {
   id: number;
   name: string;
   pic: string;
+  current_rag: Rag;
+  current_phase: string;
   latestUpdate: Update | null;
 };
 
@@ -218,18 +221,34 @@ function InitiativeCard({ initiative }: { initiative: DashInitiative }) {
             </span>
           )}
         </div>
-        {u ? (
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-slate-400">{u.period_label}</span>
-            <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${RAG_STYLE[u.rag]}`}>
-              {RAG_LABEL[u.rag]}
+        <div className="flex items-center gap-2">
+          {initiative.current_phase && (
+            <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+              {initiative.current_phase}
             </span>
-          </div>
-        ) : (
-          <span className="rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-700 dark:text-slate-300">
-            Belum ada update
+          )}
+          <span
+            title="Status tracker (Excel)"
+            className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${RAG_STYLE[initiative.current_rag]}`}
+          >
+            Tracker: {RAG_LABEL[initiative.current_rag]}
           </span>
-        )}
+          {u ? (
+            <span className="flex items-center gap-2">
+              <span className="text-xs text-slate-400">{u.period_label}</span>
+              <span
+                title="RAG update biweekly"
+                className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${RAG_STYLE[u.rag]}`}
+              >
+                {RAG_LABEL[u.rag]}
+              </span>
+            </span>
+          ) : (
+            <span className="rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-700 dark:text-slate-300">
+              Belum ada update
+            </span>
+          )}
+        </div>
       </div>
       {u && (
         <dl className="grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
@@ -334,6 +353,68 @@ function ImportDeckButton({ onDone }: { onDone: () => void }) {
         className="self-start rounded-lg bg-slate-900 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50 dark:bg-slate-100 dark:text-slate-900"
       >
         {running ? "Mengisi update…" : "Isi update dari deck PMO Biweekly (Consumer)"}
+      </button>
+      {result && <p className="text-sm text-green-700 dark:text-green-400">{result}</p>}
+      {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+    </div>
+  );
+}
+
+function ExcelUploadButton({ onDone }: { onDone: () => void }) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [running, setRunning] = useState(false);
+  const [result, setResult] = useState("");
+  const [error, setError] = useState("");
+
+  async function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+
+    setRunning(true);
+    setError("");
+    setResult("");
+    try {
+      const buffer = await file.arrayBuffer();
+      const streams = await parseTrackerWorkbook(buffer);
+      if (streams.length === 0) {
+        throw new Error("Tidak ada baris valid yang ditemukan di sheet tracker.");
+      }
+
+      const res = await fetch("/api/import-excel", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ streams }),
+      });
+      if (!res.ok) throw new Error("Gagal mengunggah data ke server.");
+      const data = await res.json();
+      setResult(
+        `${data.streamCount} stream, ${data.appCount} application, ${data.initiativeCount} initiative disinkronkan dari file.`
+      );
+      onDone();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Gagal membaca file Excel.");
+    } finally {
+      setRunning(false);
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-2">
+      <input
+        ref={inputRef}
+        type="file"
+        accept=".xlsx"
+        onChange={handleFile}
+        className="hidden"
+      />
+      <button
+        type="button"
+        onClick={() => inputRef.current?.click()}
+        disabled={running}
+        className="self-start rounded-lg bg-slate-900 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50 dark:bg-slate-100 dark:text-slate-900"
+      >
+        {running ? "Memproses file…" : "Upload Excel tracker (.xlsx)"}
       </button>
       {result && <p className="text-sm text-green-700 dark:text-green-400">{result}</p>}
       {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
@@ -492,8 +573,17 @@ function StreamManager({
       </div>
       <div className="border-t border-slate-200 pt-3 dark:border-slate-700">
         <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">
-          Sinkronkan ulang Stream/Application/Initiative dari data tracker Excel (aman,
-          tidak akan bikin duplikat — PIC yang sudah diisi manual tetap dipertahankan).
+          Upload file tracker Excel terbaru (.xlsx, sheet &quot;2. All Project 2026&quot;)
+          kapan saja untuk sinkronkan Stream/Application/Initiative beserta status RAG
+          &amp; Phase-nya — tidak perlu input manual satu-satu, dan aman diulang tiap
+          tracker di-update.
+        </p>
+        <ExcelUploadButton onDone={onChanged} />
+      </div>
+      <div className="border-t border-slate-200 pt-3 dark:border-slate-700">
+        <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">
+          Atau muat snapshot Excel awal yang sudah tersimpan di aplikasi (dari saat MVP
+          ini dibangun) — aman diklik berkali-kali, tidak akan bikin duplikat.
         </p>
         <SeedButton onDone={onChanged} />
       </div>

@@ -15,6 +15,11 @@ lihat dashboard.
 - **Stream fleksibel** — daftar Stream bisa ditambah, diganti nama, diurutkan ulang, atau
   diarsipkan langsung dari dashboard (tombol "Kelola Stream") — tidak hardcode di kode,
   jadi kalau nama/jumlah stream berubah, tidak perlu deploy ulang.
+- **Upload Excel tracker** — di panel "Kelola Stream", upload file `.xlsx` tracker (sheet
+  "2. All Project 2026") kapan saja untuk sinkronkan Stream/Application/Initiative
+  beserta status RAG & Phase-nya, tanpa input manual satu-satu. Aman diulang tiap
+  tracker-nya di-update — parsing terjadi di browser, file tidak pernah disimpan di
+  server.
 
 **Belum ada di MVP ini (sengaja ditunda):** auto-generate ke deck PowerPoint, dan
 notifikasi follow-up untuk risk/action item. Untuk sekarang, isi deck biweekly tetap
@@ -98,7 +103,7 @@ Environment Variables**.
 ```
 streams        (id, name, sort_order, archived)
 applications   (id, stream_id, name)
-initiatives    (id, application_id, name, pic, archived)
+initiatives    (id, application_id, name, pic, current_rag, current_phase, archived)
 updates        (id, initiative_id, period_label, rag,
                  key_highlight, progress_last_2wk, plan_next_2wk,
                  risk_issue, unlocking_needed, created_at)
@@ -106,3 +111,6 @@ updates        (id, initiative_id, period_label, rag,
 
 Setiap `initiative` bisa punya banyak `updates` (satu per periode biweekly) — dashboard
 menampilkan yang terbaru per initiative, histori tetap tersimpan di database.
+`initiatives.current_rag`/`current_phase` itu status dari tracker Excel (di-refresh tiap
+upload), berbeda dari `updates.rag` yang melekat ke satu laporan naratif biweekly —
+keduanya ditampilkan terpisah di dashboard.
