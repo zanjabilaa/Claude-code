@@ -1,0 +1,1720 @@
+[
+  {
+    "stream": "Cloud & Infrastructure",
+    "applications": [
+      {
+        "name": "-",
+        "initiatives": [
+          {
+            "name": "Alibaba for CCTV",
+            "pic": "Nadia"
+          },
+          {
+            "name": "Build Developer Platform with Cost Awareness",
+            "pic": "Natan"
+          },
+          {
+            "name": "Centralized public apps via F5 XC",
+            "pic": "Natan"
+          },
+          {
+            "name": "Deploy CSPM for AWS",
+            "pic": "Nadia"
+          },
+          {
+            "name": "Deploy Infrastructure for J2 Lantai 2 (Relayout)",
+            "pic": "Nadia"
+          },
+          {
+            "name": "Deployment Huawei for Buildings P2, P3 & P6",
+            "pic": "Nadia, Ilham"
+          },
+          {
+            "name": "Deployment Infrastructure Aula, Kantin, & Ruang Berkas @Jatake 6",
+            "pic": "Fattah"
+          },
+          {
+            "name": "Deployment Infrastructure Mess D, E, & F @Jatake 6",
+            "pic": "Nadia"
+          },
+          {
+            "name": "Deployment Infrastructure P Tower",
+            "pic": "Nadia"
+          },
+          {
+            "name": "Develop Enterprise Cloud Cost Dashboard",
+            "pic": "Natan"
+          },
+          {
+            "name": "Establish Network Capacity Management Policy for Distribution Centers",
+            "pic": "Nadia"
+          },
+          {
+            "name": "Establish Network Engineering Standards & Ways of Working",
+            "pic": "Fattah"
+          },
+          {
+            "name": "Evaluate Alternative Next-Generation Monitoring Platform",
+            "pic": "Nadia"
+          },
+          {
+            "name": "Extend NAC for Secure Access Management",
+            "pic": "Nadia"
+          },
+          {
+            "name": "F5 Zero Trust with Posture Checking",
+            "pic": "Natan"
+          },
+          {
+            "name": "GBB J2 Wi-Fi Optimization: Access Point Expansion",
+            "pic": "Fattah"
+          },
+          {
+            "name": "Identification and removal of unused resource in AWS",
+            "pic": "Natan"
+          },
+          {
+            "name": "Implement Cloud Resource Tagging Standard",
+            "pic": "Natan"
+          },
+          {
+            "name": "Implementation Static Application Security Testing  (SAST)",
+            "pic": "Razan"
+          },
+          {
+            "name": "Infrastructure Design Gudang H @Jatake 6",
+            "pic": "Fattah"
+          },
+          {
+            "name": "Infrastructure Design Innovation Hub @P5",
+            "pic": "Fattah"
+          },
+          {
+            "name": "Infrastructure Design Renovasi Paragon 9 (Bangunan Serbaguna dan Jembatan)",
+            "pic": "Nadia"
+          },
+          {
+            "name": "Infrastructure Design Strategic Command Center @P9",
+            "pic": "Nadia"
+          },
+          {
+            "name": "Instalasi UPS Jatake",
+            "pic": "Fattah"
+          },
+          {
+            "name": "J1 phase 4 implementation",
+            "pic": "Nadia"
+          },
+          {
+            "name": "J1 phase 5 implementation",
+            "pic": "Nadia"
+          },
+          {
+            "name": "Network Deployment: Area Pengolahan J2",
+            "pic": "Nadia"
+          },
+          {
+            "name": "Network Deployment: Area Produksi Lantai 3 Jatake 4",
+            "pic": "Nadia"
+          },
+          {
+            "name": "Optimize AWS saving plan and RI",
+            "pic": "Natan"
+          },
+          {
+            "name": "Removal of non Paracorpgroup and Beyond Business SSID",
+            "pic": "Fattah"
+          },
+          {
+            "name": "Replace VPN with FortiClient",
+            "pic": "Wuri"
+          },
+          {
+            "name": "Rightsize provisioned AWS resources",
+            "pic": "Natan"
+          },
+          {
+            "name": "Upgrade DC Bandwidth",
+            "pic": "Nadia"
+          },
+          {
+            "name": "Upgrade F5 On-Premise to v18",
+            "pic": "Nadia"
+          },
+          {
+            "name": "Upgrade NAC to Version 6",
+            "pic": "Nadia"
+          },
+          {
+            "name": "Upgrade RDS & Kubernetes Platform",
+            "pic": "Natan"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "stream": "Community",
+    "applications": [
+      {
+        "name": "SigSense",
+        "initiatives": [
+          {
+            "name": "[PE04.1] SigSense - Traffic Management",
+            "pic": "Lia"
+          }
+        ]
+      },
+      {
+        "name": "Topview",
+        "initiatives": [
+          {
+            "name": "[PE04.2] AI Livestreaming Host",
+            "pic": "Lia"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "stream": "Consumer",
+    "applications": [
+      {
+        "name": "<new1> GEO",
+        "initiatives": [
+          {
+            "name": "SEO/GEO",
+            "pic": "Regine"
+          }
+        ]
+      },
+      {
+        "name": "<new> Brandcommerce Website",
+        "initiatives": [
+          {
+            "name": "Commerce - Core  Commerce Platform Global",
+            "pic": "Regine"
+          }
+        ]
+      },
+      {
+        "name": "AI Trend Explorer",
+        "initiatives": [
+          {
+            "name": "Trend Signal Wagge",
+            "pic": ""
+          }
+        ]
+      },
+      {
+        "name": "Agentic Platform (ParaGPT)",
+        "initiatives": [
+          {
+            "name": "Agentic Platform​",
+            "pic": "Tegar"
+          }
+        ]
+      },
+      {
+        "name": "Centralized Core Website Platform",
+        "initiatives": [
+          {
+            "name": "Centralized Core Website Platform",
+            "pic": "Regine"
+          }
+        ]
+      },
+      {
+        "name": "DSE Quiz & Hair Report",
+        "initiatives": [
+          {
+            "name": "DSE Quiz & Hair Report",
+            "pic": "Dennis"
+          }
+        ]
+      },
+      {
+        "name": "DSE Website",
+        "initiatives": [
+          {
+            "name": "DSE Website",
+            "pic": "Dennis"
+          },
+          {
+            "name": "DSE Website Phase 3",
+            "pic": "Dennis"
+          }
+        ]
+      },
+      {
+        "name": "ELL Brainwave Experiece",
+        "initiatives": [
+          {
+            "name": "ELL Brainwave Experiece",
+            "pic": "Dennis"
+          }
+        ]
+      },
+      {
+        "name": "Emina Beauty AI",
+        "initiatives": [
+          {
+            "name": "Emina Beauty AI - Phase 1",
+            "pic": "Avy"
+          },
+          {
+            "name": "Emina Beauty AI - Phase 2",
+            "pic": "Avy"
+          },
+          {
+            "name": "Emina Beauty AI - Phase 3",
+            "pic": "Gia"
+          },
+          {
+            "name": "UU PDP Pilot: Emina Beauty AI",
+            "pic": "Gia"
+          }
+        ]
+      },
+      {
+        "name": "Emina Brand Commerce",
+        "initiatives": [
+          {
+            "name": "Emina Commerce",
+            "pic": "Regine"
+          }
+        ]
+      },
+      {
+        "name": "Emina Collab",
+        "initiatives": [
+          {
+            "name": "UU PDP Pilot: Emina Collab",
+            "pic": "Gia"
+          }
+        ]
+      },
+      {
+        "name": "Ilsa Brand Website",
+        "initiatives": [
+          {
+            "name": "Global Website Ilsa",
+            "pic": "Dennis"
+          }
+        ]
+      },
+      {
+        "name": "Impact Report Sustainability Microsite​",
+        "initiatives": [
+          {
+            "name": "Impact Report Sustainability Microsite​",
+            "pic": "Dennis"
+          }
+        ]
+      },
+      {
+        "name": "Insider",
+        "initiatives": [
+          {
+            "name": "Consumer 360 Scale Up",
+            "pic": "Dennis"
+          },
+          {
+            "name": "Consumer360 Snowflake Integration to Insider",
+            "pic": "Dennis"
+          }
+        ]
+      },
+      {
+        "name": "Kahf Brand Website",
+        "initiatives": [
+          {
+            "name": "Global Website Kahf",
+            "pic": "Dennis"
+          }
+        ]
+      },
+      {
+        "name": "Keyword Radar",
+        "initiatives": [
+          {
+            "name": "Trend Signal Wagge",
+            "pic": ""
+          }
+        ]
+      },
+      {
+        "name": "Labore Brand Website",
+        "initiatives": [
+          {
+            "name": "Global Website Labore",
+            "pic": "Dennis"
+          }
+        ]
+      },
+      {
+        "name": "Make Over Commerce",
+        "initiatives": [
+          {
+            "name": "Make Over Commerce",
+            "pic": "Regine"
+          }
+        ]
+      },
+      {
+        "name": "OMG AI Powered Shopping Assistant",
+        "initiatives": [
+          {
+            "name": "OMG - AI-Powered Shopping Assistant Phase 2",
+            "pic": "Avy"
+          }
+        ]
+      },
+      {
+        "name": "OMG Beauty AI Advisor",
+        "initiatives": [
+          {
+            "name": "OMG Beauty AI Advisor",
+            "pic": "Avy"
+          },
+          {
+            "name": "UU PDP Pilot: OMG",
+            "pic": "Avy"
+          }
+        ]
+      },
+      {
+        "name": "Putri Hair Quiz",
+        "initiatives": [
+          {
+            "name": "Putri Hair Analysis",
+            "pic": "Dennis"
+          }
+        ]
+      },
+      {
+        "name": "Qiscus Consumer Care Pilot",
+        "initiatives": [
+          {
+            "name": "Consumer Care: Qiscus Pilot (AI LLM based Agent)",
+            "pic": "Dennis"
+          }
+        ]
+      },
+      {
+        "name": "Scan Grab Go​",
+        "initiatives": [
+          {
+            "name": "Wardah - Scan Grab Go",
+            "pic": "Gia"
+          }
+        ]
+      },
+      {
+        "name": "Skin Analyzer",
+        "initiatives": [
+          {
+            "name": "Beauty Experience Platform​",
+            "pic": "Avy"
+          },
+          {
+            "name": "Skin Analyzer on Whatsapp​",
+            "pic": "Gia"
+          }
+        ]
+      },
+      {
+        "name": "User Management Platform",
+        "initiatives": [
+          {
+            "name": "Beauty Experience Platform​",
+            "pic": "Dennis"
+          }
+        ]
+      },
+      {
+        "name": "Video Analysis",
+        "initiatives": [
+          {
+            "name": "Trend Signal Wagge",
+            "pic": ""
+          }
+        ]
+      },
+      {
+        "name": "WCAS (PCA Revamp Color Theory)​",
+        "initiatives": [
+          {
+            "name": "Wardah - WCAS AI (Revamp Colour Theory)",
+            "pic": "Gia"
+          }
+        ]
+      },
+      {
+        "name": "Wardah Brand Website",
+        "initiatives": [
+          {
+            "name": "Global Website Wardah",
+            "pic": "Gia"
+          }
+        ]
+      },
+      {
+        "name": "Wardah Colourverse Event Microsite​",
+        "initiatives": [
+          {
+            "name": "Wardah - Colourverse Ticketing Microsite",
+            "pic": "Avy"
+          }
+        ]
+      },
+      {
+        "name": "Wardah Commerce",
+        "initiatives": [
+          {
+            "name": "Wardah Commerce",
+            "pic": "Regine"
+          }
+        ]
+      },
+      {
+        "name": "Wardah PCF",
+        "initiatives": [
+          {
+            "name": "Wardah PCF",
+            "pic": "Avy"
+          }
+        ]
+      },
+      {
+        "name": "Wardah PFA",
+        "initiatives": [
+          {
+            "name": "Wardah - Personal Face Analysis",
+            "pic": "Avy"
+          }
+        ]
+      },
+      {
+        "name": "Wardah SkinGPT",
+        "initiatives": [
+          {
+            "name": "Wardah SkinGPT",
+            "pic": "Gia"
+          }
+        ]
+      },
+      {
+        "name": "Wardah UV Sunscreen Analyzer",
+        "initiatives": [
+          {
+            "name": "Wardah AI Sunscreen Profile Finder",
+            "pic": "Gia"
+          },
+          {
+            "name": "Wardah UV Protection Diagnosis",
+            "pic": "Gia"
+          }
+        ]
+      },
+      {
+        "name": "Wardah WCAS Offline Report​",
+        "initiatives": [
+          {
+            "name": "Wardah - PCA Digital Report (App for BA)",
+            "pic": "Avy"
+          }
+        ]
+      },
+      {
+        "name": "Wardah – SKIN ID Blueprint",
+        "initiatives": [
+          {
+            "name": "Wardah - SKIN ID Blueprint Phase 5",
+            "pic": "Gia"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "stream": "Customer",
+    "applications": [
+      {
+        "name": "-",
+        "initiatives": [
+          {
+            "name": "Parastore Pharmacore",
+            "pic": "Yoffy"
+          },
+          {
+            "name": "Pilot POS",
+            "pic": "Yoffy"
+          }
+        ]
+      },
+      {
+        "name": "EDI",
+        "initiatives": [
+          {
+            "name": "Automated SO Return",
+            "pic": "Yoffy"
+          },
+          {
+            "name": "SFTP SO Creation",
+            "pic": "Yoffy"
+          },
+          {
+            "name": "ePOD",
+            "pic": "Yoffy"
+          }
+        ]
+      },
+      {
+        "name": "FYP APP",
+        "initiatives": [
+          {
+            "name": "Data Integration",
+            "pic": "Brain"
+          },
+          {
+            "name": "MVP Features",
+            "pic": "Brain"
+          },
+          {
+            "name": "Optomization & Automation",
+            "pic": "Brain"
+          }
+        ]
+      },
+      {
+        "name": "RACOON",
+        "initiatives": [
+          {
+            "name": "E2E Data Pipeline Development",
+            "pic": "Lili"
+          },
+          {
+            "name": "Racoon 2.0/MVP Features",
+            "pic": "Lili"
+          }
+        ]
+      },
+      {
+        "name": "SAGITTARIUS",
+        "initiatives": [
+          {
+            "name": "Customer POS Integration",
+            "pic": "Lili"
+          },
+          {
+            "name": "Sellout API Integration",
+            "pic": "Lili"
+          }
+        ]
+      },
+      {
+        "name": "SAP",
+        "initiatives": [
+          {
+            "name": "Add Distribution Channel 07(service) di Sales Org Varcos",
+            "pic": "Lutfi"
+          },
+          {
+            "name": "CR EDI Partial Drop Material on SO Creation",
+            "pic": "Ape"
+          },
+          {
+            "name": "Cash Before Delivery (CBD)",
+            "pic": "Rurie"
+          },
+          {
+            "name": "Consignment Invoicing based on Price Date",
+            "pic": "Febry"
+          },
+          {
+            "name": "Endpoint baru untuk pembuatan data BP Holding dari Surrounding (SFM) ke SAP",
+            "pic": "Hummam"
+          },
+          {
+            "name": "Penambahan informasi jumlah sudah berapa kali print pada program print form invoice tiket 6179",
+            "pic": "Fahmi"
+          },
+          {
+            "name": "Remove Hard Code Sales View Channel 09 MMI013",
+            "pic": "Lutfi"
+          },
+          {
+            "name": "SO Fill Up Konsinyasi",
+            "pic": "Imam"
+          },
+          {
+            "name": "Sales BoM and Free Goods",
+            "pic": "Imam"
+          },
+          {
+            "name": "Update print out SKU Replacement in form Invoice (SDF003) & faktur pajak",
+            "pic": "Fahmi"
+          },
+          {
+            "name": "Upload One Time Discount",
+            "pic": "Ape"
+          },
+          {
+            "name": "Validasi sales order SFM untuk free goods, tidak akan terbentuk material free jika rule master datanya tidak aktif",
+            "pic": "Imam"
+          }
+        ]
+      },
+      {
+        "name": "SHELFWATCH",
+        "initiatives": [
+          {
+            "name": "Shelf Intelligent App Pilot Project (ShelfWatch)​",
+            "pic": "Brain"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "stream": "FATL",
+    "applications": [
+      {
+        "name": "Budgeting System (New)",
+        "initiatives": [
+          {
+            "name": "Budgeting System (New)",
+            "pic": "Aya"
+          }
+        ]
+      },
+      {
+        "name": "Contract Management System",
+        "initiatives": [
+          {
+            "name": "Contract Management System",
+            "pic": "Aya"
+          }
+        ]
+      },
+      {
+        "name": "SAP",
+        "initiatives": [
+          {
+            "name": "Account Payable (AP) Dashboard",
+            "pic": "Yosua"
+          },
+          {
+            "name": "Account Receivable (AR) Dashboard",
+            "pic": "Yosua"
+          },
+          {
+            "name": "Activity Logdist Overview Dashboard",
+            "pic": "Zaky"
+          },
+          {
+            "name": "Automatic pull MT940 BCA",
+            "pic": "Rika"
+          },
+          {
+            "name": "CAPEX Dashboard",
+            "pic": "Taufik Eko"
+          },
+          {
+            "name": "COGS Recon Report",
+            "pic": "Djalu"
+          },
+          {
+            "name": "COPA Top Down Report",
+            "pic": "Yosua"
+          },
+          {
+            "name": "Cancel document posted in MARS & TFM using API contract. Ticket 8456",
+            "pic": "Indita"
+          },
+          {
+            "name": "Cash Disbursement Report",
+            "pic": "Thifa"
+          },
+          {
+            "name": "Cashflow Indirect",
+            "pic": "Siska"
+          },
+          {
+            "name": "Chargeback Marketing with WBS Statistical",
+            "pic": "Indita"
+          },
+          {
+            "name": "Cost by Activity Logdist Dashboard",
+            "pic": "Zaky"
+          },
+          {
+            "name": "Cost to Serve Dashboard",
+            "pic": "Dewi"
+          },
+          {
+            "name": "Custom Calculation untuk MUV Report karena saat process order dibuat, belum ada BoM yg terbentuk. Sehingga SAP tidak dapat melakukan perhitungan tgt qty/tgt cost, dll",
+            "pic": "Indita"
+          },
+          {
+            "name": "Dokumen chargeback intercompany otomatis ke lebih dari satu entitas dari satu dokumen klaim yang sama",
+            "pic": "Garinda"
+          },
+          {
+            "name": "Enhancement Block Goods Movement & Release Process Order Posting Without Standard Price",
+            "pic": "Octa"
+          },
+          {
+            "name": "Enhancement Customer Claim Template (Special G/L & Trading Partner)",
+            "pic": "Mela"
+          },
+          {
+            "name": "Enhancement mandatory field business area pada cost center",
+            "pic": "Octa"
+          },
+          {
+            "name": "Executive Summary Dashboard",
+            "pic": "Yosua / Daniel / Fildzah"
+          },
+          {
+            "name": "Factory Cost Overhead Dashboard",
+            "pic": "Virsel"
+          },
+          {
+            "name": "Fixed Asset Dashboard",
+            "pic": "Zaky"
+          },
+          {
+            "name": "Form (F) for print dunning notice.",
+            "pic": "Auliya"
+          },
+          {
+            "name": "G&A Innovation Dashboard",
+            "pic": "Virsel"
+          },
+          {
+            "name": "Gross Margin Variance Analysis",
+            "pic": "Yosua / Daniel"
+          },
+          {
+            "name": "Intercompany transaction report (point of view Finance User) for SD/MM",
+            "pic": "Vika"
+          },
+          {
+            "name": "Inventory Provision Dashboard",
+            "pic": "Yosua"
+          },
+          {
+            "name": "MIRO Delivery Cost Adjustment",
+            "pic": "Aulia N"
+          },
+          {
+            "name": "MM x FI:  Adjust Template Upload PO Intercompany menggunakan PO Condition (SST)",
+            "pic": "Vika"
+          },
+          {
+            "name": "MUV Report per period",
+            "pic": "Alwi"
+          },
+          {
+            "name": "Management Consolidation",
+            "pic": "Zaki, Ahmad"
+          },
+          {
+            "name": "Management Consolidation Country Version - ID",
+            "pic": "Zaki"
+          },
+          {
+            "name": "Management Consolidation Country Version - MY",
+            "pic": "Zaki"
+          },
+          {
+            "name": "Marketing Cost Dashboard",
+            "pic": "Virsel"
+          },
+          {
+            "name": "Marketing Development Dashboard",
+            "pic": "Virsel"
+          },
+          {
+            "name": "Mass upload MR22",
+            "pic": "Djalu"
+          },
+          {
+            "name": "Material Analysis Report",
+            "pic": "Virsel"
+          },
+          {
+            "name": "Material Usage Variance (MUV) Dashbooard",
+            "pic": "Alwi"
+          },
+          {
+            "name": "Movement of Cash Flows - Direct by Entity",
+            "pic": "Siska"
+          },
+          {
+            "name": "Penambahan informasi trading partner untuk RoU dan Lease Liability, Depreciation",
+            "pic": "Garinda"
+          },
+          {
+            "name": "Price Purchase Variance Analytical Report",
+            "pic": "Alwi"
+          },
+          {
+            "name": "Production Volume Dashboard",
+            "pic": "Alwi"
+          },
+          {
+            "name": "Profitability Analysis Dashboard",
+            "pic": "Virsel / Daniel"
+          },
+          {
+            "name": "Program upload recurring entries document in FIORI app",
+            "pic": "Reza"
+          },
+          {
+            "name": "Redash - Days of Payment",
+            "pic": "Thifa"
+          },
+          {
+            "name": "Redash - Invoice Open",
+            "pic": "Auliya"
+          },
+          {
+            "name": "Redash - Invoice Payment",
+            "pic": "Thifa"
+          },
+          {
+            "name": "Report Delivery Cost for Distribution Analysis Report",
+            "pic": "Octavian"
+          },
+          {
+            "name": "Report PPV (analisa perbedaaan standard cost vs PO) Report",
+            "pic": "Alwi"
+          },
+          {
+            "name": "Report data Staging table interface CASH ID, untuk menampilkan data detail long text dari CASH system",
+            "pic": "Garinda"
+          },
+          {
+            "name": "Report forex valuation adjustment by subledger.",
+            "pic": "Garinda"
+          },
+          {
+            "name": "Report list for failed intercompany transactions.",
+            "pic": "Auliya"
+          },
+          {
+            "name": "Request penambahan format report -> Static Report BS PL Consolidated with New Format",
+            "pic": "Ahmad"
+          },
+          {
+            "name": "SAP-SOANG SOA Integration",
+            "pic": "Vergi"
+          },
+          {
+            "name": "Selling Cost Dashboard",
+            "pic": "Virsel"
+          },
+          {
+            "name": "Send Intercompany Report",
+            "pic": "Adam"
+          },
+          {
+            "name": "Statutory Consolidation",
+            "pic": "Zaki, Ahmad"
+          },
+          {
+            "name": "Upload Intercompany Incoming Payment",
+            "pic": "Adam"
+          },
+          {
+            "name": "Validation DP amount with PO currency in FI posting",
+            "pic": "Aulia Nuradyta"
+          },
+          {
+            "name": "Validation double invoice dengan identifikasi nomor vendor yang sama, Tiket 8233",
+            "pic": "Aulia"
+          },
+          {
+            "name": "memperbaharui logic program sehingga dapat mengakomodasi pengisian G/L account dari mappingan items, jika G/L Account di WBS kosong, untuk membaca dari informasi yang diberikan oleh CASH",
+            "pic": "Dinda"
+          }
+        ]
+      },
+      {
+        "name": "SCM Portal - KOL",
+        "initiatives": [
+          {
+            "name": "KOL x GRO",
+            "pic": "Aya"
+          }
+        ]
+      },
+      {
+        "name": "SOANG",
+        "initiatives": [
+          {
+            "name": "SOANG Improvement",
+            "pic": "Indita"
+          }
+        ]
+      },
+      {
+        "name": "SWIFT",
+        "initiatives": [
+          {
+            "name": "NJ Budget Management",
+            "pic": "Indita"
+          }
+        ]
+      },
+      {
+        "name": "TFM",
+        "initiatives": [
+          {
+            "name": "TFM Improvement",
+            "pic": "Aya"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "stream": "Others",
+    "applications": [
+      {
+        "name": "SAP",
+        "initiatives": [
+          {
+            "name": "Adding Standard Price Data in API MMI013",
+            "pic": "Alfi"
+          },
+          {
+            "name": "Batch Management Validation on Material Master Upload – Restrict to Allowed Material Types",
+            "pic": "Vika"
+          },
+          {
+            "name": "Enhancement Mass Update Planned Price untuk Kebutuhan SCE",
+            "pic": "Vika"
+          },
+          {
+            "name": "Enhancement Template Program ZMME002",
+            "pic": "Alfi"
+          },
+          {
+            "name": "Penambahan Logic di ZMME002, ketika download ada filter untuk mengexcludekan material yang di delete",
+            "pic": "Alfi"
+          },
+          {
+            "name": "Penambahan kolom \"Kode Material\" pada print all PO + solving tiket 191039 payment terms information missing",
+            "pic": "Alfi"
+          },
+          {
+            "name": "Program Change Master Data Upload",
+            "pic": "Yudy/Rurie"
+          },
+          {
+            "name": "Program mengupdate status dengan melihat stock by plant, harusnya melihat stock all plant",
+            "pic": "Vika"
+          },
+          {
+            "name": "Update endpoint url interface BP employee",
+            "pic": "Mela"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "stream": "SC - Deliver",
+    "applications": [
+      {
+        "name": "DigiSO",
+        "initiatives": [
+          {
+            "name": "DigiSO",
+            "pic": "Naufal"
+          }
+        ]
+      },
+      {
+        "name": "Exagon",
+        "initiatives": [
+          {
+            "name": "IMS Exagon & VMI",
+            "pic": "Naufal"
+          }
+        ]
+      },
+      {
+        "name": "SAP",
+        "initiatives": [
+          {
+            "name": "Activate DC Klang",
+            "pic": "Yoffy"
+          },
+          {
+            "name": "Add information Total Picking Qty per UoM (PC/IBX/CAR/PAL), Picker and Timestamp Done Picking  in Label Pick HU",
+            "pic": "Rani"
+          },
+          {
+            "name": "Automation Sendback offline order into Magpie-Heron inbound (Sloc 02)\nAutomation reverse GI action into Magpie-Heron inbound case (to Sloc 02):",
+            "pic": "Pudja"
+          },
+          {
+            "name": "Automation document reservation into Magpie-Heron offline order (from Sloc 02)\n- Reservation to magpie",
+            "pic": "Alfi (PTI)"
+          },
+          {
+            "name": "CR Picking via RFUI memilih BIN HU dengan bebas / random tanpa ada suggest dari SAP (untuk NDC, seperti RM)",
+            "pic": "Arifin"
+          },
+          {
+            "name": "CR ZSDE097 Improvement for NDC-Malaysia Shipment Cost",
+            "pic": "Pras"
+          },
+          {
+            "name": "CR untuk adjust DO Creation Date formula Malaysia",
+            "pic": "Fahmi"
+          },
+          {
+            "name": "Cancel GI Validation",
+            "pic": "Pras/Imam"
+          },
+          {
+            "name": "Configure picking by activity area in DC Surabaya",
+            "pic": "Arifin"
+          },
+          {
+            "name": "Create Error Validation EWM to check stock for selected inbound type",
+            "pic": "Muhammad"
+          },
+          {
+            "name": "DO Print Out SDF001 untuk print DO Reservation dan DO STO",
+            "pic": "Fahmi"
+          },
+          {
+            "name": "Exit Storage Location *03 (Promotion) for material GWP",
+            "pic": "Rurie"
+          },
+          {
+            "name": "Improvement Content QR Label Inbound OEM",
+            "pic": "Rani"
+          },
+          {
+            "name": "Inbound by SHU via Heron",
+            "pic": "Tariq"
+          },
+          {
+            "name": "Interface data untuk Return offline Malaysia",
+            "pic": "Pudja"
+          },
+          {
+            "name": "Mengubah Auto Creation WO/WT mengikuti kapan DO terbentuk",
+            "pic": "Rani"
+          },
+          {
+            "name": "POD Building Block Improvement",
+            "pic": "Muhammad"
+          },
+          {
+            "name": "Print Faktur Update ZSDF001 [RD261]",
+            "pic": "Rurie"
+          },
+          {
+            "name": "Split Loading PGI and Shipment DOTS",
+            "pic": "Rafi"
+          },
+          {
+            "name": "Validasi create pick up return error jika batchnya terisi",
+            "pic": "Rurie"
+          },
+          {
+            "name": "WMI013 Add line item payload into inbound information to Heron  \nBackground",
+            "pic": "Tariq"
+          },
+          {
+            "name": "WMI014 Add line item payload into inbound information to Heron  \nBackground",
+            "pic": "Tariq"
+          },
+          {
+            "name": "WO Creation based on Scanned DO in RFUI",
+            "pic": "Muhammad"
+          },
+          {
+            "name": "pick denial when creating pick WT in EWM",
+            "pic": "Muhammad"
+          },
+          {
+            "name": "⁠Allow Ship HU to combine multiple DOs, provided they have the same Ship-To location/Storage Location (SLoc).",
+            "pic": "Donny Noya"
+          }
+        ]
+      },
+      {
+        "name": "ShipGo",
+        "initiatives": [
+          {
+            "name": "TMS Phase 1",
+            "pic": "Rafi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "stream": "SC - Make",
+    "applications": [
+      {
+        "name": "<new> Advanced Production Scheduling",
+        "initiatives": [
+          {
+            "name": "Advanced Production Scheduling",
+            "pic": "Vergi"
+          }
+        ]
+      },
+      {
+        "name": "ARIBA",
+        "initiatives": [
+          {
+            "name": "Supplier Portal",
+            "pic": "Vergi"
+          }
+        ]
+      },
+      {
+        "name": "BMS",
+        "initiatives": [
+          {
+            "name": "Building Management System",
+            "pic": "Vergi"
+          }
+        ]
+      },
+      {
+        "name": "BR Online",
+        "initiatives": [
+          {
+            "name": "Smart Manufacturing Phase 3 - Recipe & Batch Control",
+            "pic": "Vergi"
+          }
+        ]
+      },
+      {
+        "name": "CMMS",
+        "initiatives": [
+          {
+            "name": "Smart Manufacturing Phase 2 - Predictive Maintenance",
+            "pic": "Vergi"
+          }
+        ]
+      },
+      {
+        "name": "FRO",
+        "initiatives": [
+          {
+            "name": "FRO - AUK Integration",
+            "pic": "Vergi"
+          },
+          {
+            "name": "Revamp FRO",
+            "pic": "Vergi"
+          },
+          {
+            "name": "Smart Manufacturing Phase 1 -  OEE Dashboard",
+            "pic": "Vergi"
+          },
+          {
+            "name": "Smart Manufacturing Phase 2 - Predictive Maintenance",
+            "pic": "Vergi"
+          },
+          {
+            "name": "Smart Manufacturing Phase 3 - Recipe & Batch Control",
+            "pic": "Vergi"
+          }
+        ]
+      },
+      {
+        "name": "FRO Incoming",
+        "initiatives": [
+          {
+            "name": "Revamp FRO",
+            "pic": "Vergi"
+          }
+        ]
+      },
+      {
+        "name": "Paramall",
+        "initiatives": [
+          {
+            "name": "Paramall",
+            "pic": "Ihza"
+          }
+        ]
+      },
+      {
+        "name": "QMS",
+        "initiatives": [
+          {
+            "name": "Audit Management System",
+            "pic": "Vergi"
+          },
+          {
+            "name": "Document Control",
+            "pic": "Vergi"
+          }
+        ]
+      },
+      {
+        "name": "RND Trial",
+        "initiatives": [
+          {
+            "name": "FORE",
+            "pic": "Ihza"
+          },
+          {
+            "name": "Project Hermione",
+            "pic": "Ihza"
+          }
+        ]
+      },
+      {
+        "name": "SAP",
+        "initiatives": [
+          {
+            "name": "Ad-hoc & Recurring Inspection Integration",
+            "pic": "Rama"
+          },
+          {
+            "name": "DASHBOARD FTQ REGULAR ITEM",
+            "pic": "Irfan"
+          },
+          {
+            "name": "DASHBOARD MONITORING CAPA SUPPLIER PACKAGING",
+            "pic": "Irfan"
+          },
+          {
+            "name": "DASHBOARD RFT",
+            "pic": "Irfan"
+          },
+          {
+            "name": "Daftar & Jadwal Kalibrasi - DASHBOARD",
+            "pic": "Irfan"
+          },
+          {
+            "name": "Improvement data demand pada ZPPE005 & ZPPE006",
+            "pic": "Adi"
+          },
+          {
+            "name": "Matrik Bulk (Inter. Bulk, SFG Bulk, SFG PS)",
+            "pic": "Irfan"
+          },
+          {
+            "name": "Matrix FG  & SFG OEM (include Ad-hoc OEM)",
+            "pic": "Irfan"
+          },
+          {
+            "name": "Microbiology report",
+            "pic": "Irfan"
+          },
+          {
+            "name": "Planned Order Report Hasil LTP",
+            "pic": "Adi"
+          },
+          {
+            "name": "Program auto update status inspection plan ketika status change record approved dan completed",
+            "pic": "Irfan"
+          },
+          {
+            "name": "Quality Incoming Packaging Material Report",
+            "pic": "Irfan"
+          },
+          {
+            "name": "RO water Report",
+            "pic": "Irfan"
+          },
+          {
+            "name": "Recurring  / ad-hoc inspection PM",
+            "pic": "Irfan"
+          },
+          {
+            "name": "Recurring  / ad-hoc inspection RM",
+            "pic": "Irfan"
+          },
+          {
+            "name": "Report Next Inspection date",
+            "pic": "Irfan"
+          },
+          {
+            "name": "Report for Process and Raw Material Adjustment",
+            "pic": "Irfan"
+          },
+          {
+            "name": "Scanner barcode to check inspection lot based on material number and batch  and equipment",
+            "pic": "Irfan"
+          },
+          {
+            "name": "Scrap bulk sisa",
+            "pic": "Adi"
+          },
+          {
+            "name": "Stability Study Report",
+            "pic": "Irfan"
+          },
+          {
+            "name": "Stock Requirement List Report (-> jadi PPR009)",
+            "pic": "Gustav"
+          },
+          {
+            "name": "Update Logic Source Location Material Request",
+            "pic": "Adi"
+          },
+          {
+            "name": "customer complaint report (monitoring improvement VS qty complaint)",
+            "pic": "Irfan"
+          }
+        ]
+      },
+      {
+        "name": "SCADA Ignition",
+        "initiatives": [
+          {
+            "name": "Smart Manufacturing Phase 1 -  OEE Dashboard",
+            "pic": "Vergi"
+          },
+          {
+            "name": "Smart Manufacturing Phase 2 - Predictive Maintenance",
+            "pic": "Vergi"
+          },
+          {
+            "name": "Smart Manufacturing Phase 3 - Recipe & Batch Control",
+            "pic": "Vergi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "stream": "SC - Plan",
+    "applications": [
+      {
+        "name": "Control Tower",
+        "initiatives": [
+          {
+            "name": "Dashboard Development: Logdist BigQ",
+            "pic": "Levi"
+          },
+          {
+            "name": "Dashboard Development: Manufacture OEE, Energy, Utilization, RFT, Yield",
+            "pic": "Levi"
+          },
+          {
+            "name": "Dashboard Rebuild: LogDist Inventory",
+            "pic": "Levi"
+          },
+          {
+            "name": "Dashboard Rebuild: Manufacture Leadtime & Productivity",
+            "pic": "Levi"
+          },
+          {
+            "name": "E2E Control Tower",
+            "pic": "Levi"
+          },
+          {
+            "name": "Production Capacity Simulations",
+            "pic": "Levi"
+          },
+          {
+            "name": "Warehouse Proposal Simulations",
+            "pic": "Levi"
+          }
+        ]
+      },
+      {
+        "name": "IBP",
+        "initiatives": [
+          {
+            "name": "IR Planning, Actuals & Simulations",
+            "pic": "Levi"
+          },
+          {
+            "name": "Supply Confirmation Optimization (TBD)",
+            "pic": "Levi"
+          },
+          {
+            "name": "Supply Planning Brain Engine Phase 1 (Stock Alloc)",
+            "pic": "Levi"
+          },
+          {
+            "name": "Supply Planning Brain Engine Phase 2 (ROP & SS Adjustment)",
+            "pic": "Levi"
+          }
+        ]
+      },
+      {
+        "name": "Integrated Inventory System",
+        "initiatives": [
+          {
+            "name": "Smart Inventory Management",
+            "pic": "Levi"
+          }
+        ]
+      },
+      {
+        "name": "Racoon",
+        "initiatives": [
+          {
+            "name": "Raccon Capability Evaluation",
+            "pic": "Levi"
+          }
+        ]
+      },
+      {
+        "name": "SAP",
+        "initiatives": [
+          {
+            "name": "Automatic close PR ad hoc (non-MRP)",
+            "pic": "Dinna"
+          },
+          {
+            "name": "Background job Auto final delivery dan delivery complete PO STO dan Interco",
+            "pic": "Dinna"
+          },
+          {
+            "name": "Config Dummy Batch Sloc IS & MW [RD266]",
+            "pic": "Dinna"
+          },
+          {
+            "name": "Email notification for creation Internal PO (ZP97, ZP04)",
+            "pic": "Dinna"
+          },
+          {
+            "name": "Enable PCTL Purchase Order Conversion for Additional PR Document Type",
+            "pic": "Dinna"
+          },
+          {
+            "name": "Filter Entity & Brand for Product Determination Approver",
+            "pic": "Dinna"
+          },
+          {
+            "name": "Interface Create PR from B2B (Paramall)",
+            "pic": "Dinna"
+          },
+          {
+            "name": "Modifikasi program upload PO (ZMMC002), menambahkan field No. References PR dan PR Item",
+            "pic": "Dinna"
+          },
+          {
+            "name": "New Plant MFC Jakarta",
+            "pic": "Dinna"
+          },
+          {
+            "name": "Pemisahan SLOC Lab RND sesuai jumlah lab",
+            "pic": "Dinna"
+          },
+          {
+            "name": "Purchasing Group Realignment and Structure Enhancement",
+            "pic": "Dinna"
+          },
+          {
+            "name": "Ship to by Sloc",
+            "pic": "Dinna"
+          },
+          {
+            "name": "Update Purchase Order Terms & Conditions Attachment",
+            "pic": "Dinna"
+          },
+          {
+            "name": "Upload PR Intercompany",
+            "pic": "Dinna"
+          },
+          {
+            "name": "Validasi Inputan TFM dan MARS pada PO Internal TFM MARS",
+            "pic": "Dinna"
+          },
+          {
+            "name": "Validasi qty DO tidak bisa lebih besar dari qty PO",
+            "pic": "Dinna"
+          },
+          {
+            "name": "Validation MIGO 301 311 restrictions for storage location EWM",
+            "pic": "Dinna"
+          }
+        ]
+      },
+      {
+        "name": "Supplier Hub",
+        "initiatives": [
+          {
+            "name": "Supplier Hub",
+            "pic": "Levi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "stream": "eCommerce",
+    "applications": [
+      {
+        "name": "-",
+        "initiatives": [
+          {
+            "name": "East Malaysia Tiktok Warehouse Integration",
+            "pic": "Yoffy"
+          },
+          {
+            "name": "Insdel TikTok",
+            "pic": "Yoffy"
+          },
+          {
+            "name": "Warehouse Extension",
+            "pic": "Yoffy"
+          }
+        ]
+      },
+      {
+        "name": "Brify",
+        "initiatives": [
+          {
+            "name": "[PE20] Brify - Promo Plan",
+            "pic": "Alvia"
+          }
+        ]
+      },
+      {
+        "name": "Excel O365",
+        "initiatives": [
+          {
+            "name": "[PE06] Integrated Brief Listing & Promo Plan Excel Automation",
+            "pic": "Alvia"
+          }
+        ]
+      },
+      {
+        "name": "Heron WMS",
+        "initiatives": [
+          {
+            "name": "[PE07.1] Magpie OMS - Heron WMS Audit",
+            "pic": "Lia, Ikhsan"
+          },
+          {
+            "name": "[PE07.2] Magpie OMS - Heron WMS Benchmark",
+            "pic": "Ikhsan"
+          },
+          {
+            "name": "[PE14] Magpie - Heron : SAP Integration (Include Return Management)",
+            "pic": "Lia, Harits, Riska, Nindy, Alvia"
+          },
+          {
+            "name": "[PE22] WFM Project",
+            "pic": "Lia, Harits, Ikhsan"
+          },
+          {
+            "name": "[PE23] CCTV Project",
+            "pic": "Lia, Riska, Ikhsan"
+          }
+        ]
+      },
+      {
+        "name": "Magpie OMS",
+        "initiatives": [
+          {
+            "name": "[PE07.1] Magpie OMS - Heron WMS Audit",
+            "pic": "Lia, Ikhsan"
+          },
+          {
+            "name": "[PE07.2] Magpie OMS - Heron WMS Benchmark",
+            "pic": "Ikhsan"
+          },
+          {
+            "name": "[PE14] Magpie - Heron : SAP Integration (Include Return Management)",
+            "pic": "Lia, Harits, Riska, Nindy, Alvia"
+          },
+          {
+            "name": "[PE15] [New] International Expansion - Shopee Flexi Export",
+            "pic": "Lia, Alvia"
+          }
+        ]
+      },
+      {
+        "name": "Magpie OMS, GRO",
+        "initiatives": [
+          {
+            "name": "[PE21] Magpie x Gro Integration",
+            "pic": "Lia, Devita, Nindy"
+          }
+        ]
+      },
+      {
+        "name": "Magpie OMS, Heron WMS",
+        "initiatives": [
+          {
+            "name": "[PE18] Exagon - MWH (Jayapura)",
+            "pic": "Nindy, Harits"
+          },
+          {
+            "name": "[PE19] [New] MWH for C2C Locomm",
+            "pic": "Nindy, Lia, Riska"
+          }
+        ]
+      },
+      {
+        "name": "Mindsite",
+        "initiatives": [
+          {
+            "name": "[PE05] Price and Promo Monitoring Tools",
+            "pic": "Lia"
+          }
+        ]
+      },
+      {
+        "name": "SAP",
+        "initiatives": [
+          {
+            "name": "Add SO Customer Reference in SDI019 Outbound DO to Magpie",
+            "pic": "Hummam"
+          },
+          {
+            "name": "Inbound by SHU via Heron",
+            "pic": "Pudja"
+          },
+          {
+            "name": "Item-Level Discount & Surcharge Recording",
+            "pic": "Febry"
+          }
+        ]
+      },
+      {
+        "name": "Social Commerce",
+        "initiatives": [
+          {
+            "name": "[PE17] Social Commerce Dashboard Accenture (In-transition from TS BBS)",
+            "pic": "Devita, Nuril"
+          }
+        ]
+      },
+      {
+        "name": "WhatsApp Commerce",
+        "initiatives": [
+          {
+            "name": "[PE13] [New] New Platform: WA Commerce",
+            "pic": "Lia"
+          }
+        ]
+      },
+      {
+        "name": "iWMS",
+        "initiatives": [
+          {
+            "name": "AMR (Autonomous Mobile Robot)",
+            "pic": "Yoffy"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Papan Tugas Tim",
-  description: "Papan tugas sederhana untuk tim kecil",
+  title: "PMO Assistant",
+  description: "Rekap update biweekly PMO per stream, application, dan initiative",
 };
 
 export default function RootLayout({
